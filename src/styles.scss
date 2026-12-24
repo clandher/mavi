@@ -802,6 +802,14 @@ select.form-control {
     }
 }
 
+/* ---------- Fondo de los modales ---------- */
+.modal-backdrop {
+    --bs-backdrop-bg: rgba(10, 10, 12, .55);
+    --bs-backdrop-opacity: 1;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
 /* ---------- Avisos ---------- */
 .toast-container {
     font-size: 14px;
