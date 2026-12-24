@@ -1,55 +1,41 @@
-<div class="d-flex justify-content-between align-items-center position-relative">
-
-
-    <div class="page-back" (click)="onBack()">
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <button type="button" class="page-back" (click)="onBack()">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-            class="size-4">
+            class="size-4" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
         </svg>
-
         Regresar
-    </div>
+    </button>
 
-    <div class="d-flex gap-4 align-items-center position-absolute end-0 me-3 mt-3">
-        <div class="position-relative">
-
-            <div *ngIf="previousStudent" (click)="navigateToStudent(previousStudent.id)" class="avatar-circle small"
-                [class.no-image]="!previousStudent.photoUrl">
+    <div class="d-flex gap-2">
+        <button *ngIf="previousStudent" type="button" (click)="navigateToStudent(previousStudent.id)" class="vecino"
+            [title]="'Anterior: ' + previousStudent.name">
+            <span aria-hidden="true">‹</span>
+            <span class="avatar-circle small">
                 @if (previousStudent.photoUrl) {
-                <img [src]="previousStudent.photoUrl" class="w-100 h-100 object-fit-cover" />
+                <img [src]="previousStudent.photoUrl" class="w-100 h-100 object-fit-cover" alt="" />
+                } @else {
+                {{ initials(previousStudent.name) }}
                 }
-
-                <span [title]="previousStudent.name" class="tag-name">
-                    <span style="max-width: 60px; display: inline-block; overflow: hidden; text-overflow: ellipsis;">
-                        {{ previousStudent.nick ? previousStudent.nick : previousStudent.name }}
-                    </span>
-                </span>
-            </div>
-        </div>
-
-        <div class="position-relative">
-
-            <div *ngIf="nextStudent" (click)="navigateToStudent(nextStudent.id)" class="avatar-circle small"
-                [class.no-image]="!nextStudent.photoUrl">
+            </span>
+            <span class="nombre">{{ previousStudent.nick ? previousStudent.nick : previousStudent.name }}</span>
+        </button>
+        <button *ngIf="nextStudent" type="button" (click)="navigateToStudent(nextStudent.id)" class="vecino"
+            [title]="'Siguiente: ' + nextStudent.name">
+            <span class="nombre">{{ nextStudent.nick ? nextStudent.nick : nextStudent.name }}</span>
+            <span class="avatar-circle small">
                 @if (nextStudent.photoUrl) {
-                <img [src]="nextStudent.photoUrl" class="w-100 h-100 object-fit-cover" />
+                <img [src]="nextStudent.photoUrl" class="w-100 h-100 object-fit-cover" alt="" />
+                } @else {
+                {{ initials(nextStudent.name) }}
                 }
-
-                <span [title]="nextStudent.name" class="tag-name">
-                    <span style="max-width: 60px; display: inline-block; overflow: hidden; text-overflow: ellipsis;">
-                        {{ nextStudent.nick ? nextStudent.nick : nextStudent.name }}
-                    </span>
-                </span>
-            </div>
-
-        </div>
-
+            </span>
+            <span aria-hidden="true">›</span>
+        </button>
     </div>
-
 </div>
 
-<br>
-
+<div class="mavi-panel">
 <form [formGroup]="studentForm">
     <div class="d-flex flex-wrap gap-3 align-items-center">
         <label for="photo" class="photo-label">
@@ -78,13 +64,15 @@
     </div>
 </form>
 
-<div class="d-flex justify-content-end mt-4">
-    <span *ngIf="student && student.debt > 0" (click)="openPaymentModal(student)" class="btn btn-attend me-2">
+<div class="d-flex flex-wrap justify-content-end gap-2 mt-2">
+    <button *ngIf="student && student.debt > 0" type="button" (click)="openPaymentModal(student)"
+        class="btn btn-attend">
         Debe {{ student.debt | currency:'MXN' }}
-    </span>
+    </button>
 
     <app-submit [form]="studentForm" [submit]="saveStudent.bind(this)" (discard)="closeModal()" [isModal]="false">
     </app-submit>
+</div>
 </div>
 
 <br>

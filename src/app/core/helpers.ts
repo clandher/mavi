@@ -78,3 +78,6 @@ export function fetchImageWithToken(http: HttpClient, url: string, token: string
     });
 }
 
+export function initials(name: string | undefined | null): string {
+    return (name ?? '').split(' ').filter(Boolean).slice(0, 2).map(part => part[0]).join('').toUpperCase();
+}

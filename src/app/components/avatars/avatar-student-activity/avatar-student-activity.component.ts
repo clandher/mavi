@@ -5,6 +5,7 @@ import { Router, RouterModule } from '@angular/router';
 import { BaseHttp, buildUrl } from '@app/core/base-http';
 import { CurrencyMXPipe } from '@app/core/currency-mx.pipe';
 import { Activity, StudentActivity, StudentCategory } from '@app/core/dto';
+import { initials } from '@app/core/helpers';
 import { RequestQueryBuilder } from '@dataui/crud-request';
 import { ToastrService } from 'ngx-toastr';
 
@@ -26,6 +27,8 @@ export class AvatarStudentActivityComponent {
 	@Input() showDebt!: boolean;
 
 	@Output() select = new EventEmitter<{ event: StudentActivityEvent, value: any }>();
+
+	public readonly initials = initials;
 
 	constructor(
 		private http: HttpClient,

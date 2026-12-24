@@ -1,3 +1,4 @@
+<h1 class="page-title">Actividades</h1>
 <app-activity-selector (select)="onActivitySelect($event)" (debt)="onDebt($event)"></app-activity-selector>
 <br>
 
@@ -5,7 +6,7 @@
 
 <input id="photo" type="file" accept="image/*" (change)="onPhotoSelected($event)" hidden>
 
-<div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-4">
+<div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3">
 	<div *ngFor="let studentActivity of studentActivities" class="col position-relative">
 		<app-avatar-student-activity [studentActivity]="studentActivity" [showDebt]="showDebt"
 			(select)="onStudentActivitySelect($event, studentActivity)"></app-avatar-student-activity>
@@ -13,15 +14,16 @@
 
 	@if (!loadingStudentActivities) {
 	<div class="col position-relative">
-		<div (click)="showInscription()" class="logo-placeholder logo-placeholder-large cursor-pointer">
-			+
-		</div>
+		<button type="button" (click)="showInscription()" class="avatar-add">
+			<span class="logo-placeholder logo-placeholder-large" aria-hidden="true">+</span>
+			Inscribir
+		</button>
 	</div>
 	}
 </div>
 
 <div *ngIf="selectedActivity && studentActivities.length === 0 && !loadingStudentActivities"
 	class="text-gray-500 text-center py-8">
-	Presiona el círculo de '+' para agregar estudiantes a la actividad.
+	Todavía no hay alumnos en esta actividad. Presiona «Inscribir» para agregarlos.
 </div>
 }

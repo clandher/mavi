@@ -8,7 +8,7 @@ import { HttpClient } from '@angular/common/http';
 import { BaseHttp, buildUrl } from '@app/core/base-http';
 import { CurrencyMXPipe } from "../../core/currency-mx.pipe";
 import { PaymentComponent } from "../payment/payment.component";
-import { setFocus } from '@app/core/helpers';
+import { initials, setFocus } from '@app/core/helpers';
 import { ImageHttpClient } from '@app/core/image-http-client';
 import { FormGroupComponent } from "../form-group/form-group.component";
 import { ModalService } from '@app/core/modal.service';
@@ -47,6 +47,7 @@ export class StudentListComponent implements OnInit, AfterViewInit {
 
     isLoading = true;
 
+    public readonly initials = initials;
 
     private categoriesAPI: BaseHttp;
     private activityTypesAPI: BaseHttp; // API for activity types

@@ -1,4 +1,4 @@
-<div class="form-group mavi-border">
+<div class="form-group mavi-panel">
 	<label class="form-label">Categorías</label>
 	<div class="d-flex gap-2">
 		<div *ngFor="let sc of studentCategories" class="mavi-tag cursor-pointer">
@@ -34,7 +34,7 @@
 
 <style>
 	.btn-remove {
-		background-color: #6a1a1a;
+		background-color: var(--peligro);
 		color: white;
 		border: none;
 		border-radius: 50%;
@@ -50,6 +50,6 @@
 	}
 
 	.btn-remove:hover {
-		background-color: #a32a2a;
+		background-color: #8f1e18;
 	}
 </style>

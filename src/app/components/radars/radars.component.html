@@ -15,10 +15,10 @@
 	</app-form-group>
 
 	<div class="row g-0">
-		<div class="col-8">
+		<div class="col-12 col-lg-8">
 			<app-graph-radar [value]="items"></app-graph-radar>
 		</div>
-		<div class="col-4">
+		<div class="col-12 col-lg-4">
 
 			<div class="d-flex justify-content-end mb-2">
 				<button [disabled]="radarHandler.items.length >= config.max" (click)="radarHandler.onAddItem()"

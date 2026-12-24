@@ -1,14 +1,16 @@
 <div class="student-list-container">
 
-    <div class="d-flex gap-3">
-        <div class="d-flex-2">
+    <h1 class="page-title">Estudiantes</h1>
+
+    <div class="filtros">
+        <div>
             <app-form-group title="Nombre" for="name">
                 <input id="name" class="form-control" type="search" [(ngModel)]="filters.name" (input)="onFilter()"
-                    placeholder="Ingresa tu texto aqui...">
+                    placeholder="Buscar por nombre">
             </app-form-group>
         </div>
 
-        <div class="flex-grow-1">
+        <div>
             <app-form-group title="Categoría" for="categoryId">
                 <select id="categoryId" class="form-control" [(ngModel)]="filters.categoryId" (change)="onFilter()">
                     <option [ngValue]="null">Todas las categorías</option>
@@ -19,7 +21,7 @@
             </app-form-group>
         </div>
 
-        <div class="flex-grow-1">
+        <div>
             <app-form-group title="Ordenar por" for="debt">
                 <select id="debt" class="form-control" [(ngModel)]="filters.debt" (change)="onFilter()">
                     <option value="desc">Mayor adeudo</option>
@@ -28,8 +30,6 @@
             </app-form-group>
         </div>
     </div>
-
-    <br>
 
     <div *ngIf="isLoading" class="loading-indicator">
         Cargando estudiantes...
@@ -45,7 +45,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round"
                         d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 0 1-.659 1.591l-5.432 5.432a2.25 2.25 0 0 0-.659 1.591v2.927a2.25 2.25 0 0 1-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 0 0-.659-1.591L3.659 7.409A2.25 2.25 0 0 1 3 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0 1 12 3Z" />
                 </svg>
-                Reestablecer filtros
+                Restablecer filtros
             </button>
         </div>
     </div>
@@ -56,7 +56,8 @@
             <div class="student-card-header">
                 <div class="d-flex items-center">
                     <img *ngIf="student.photoUrl" [src]="student.photoUrl" class="student-photo-sm" alt="Foto">
-                    <div *ngIf="student.photo && !student.photoUrl" class="student-photo-sm-placeholder"></div>
+                    <div *ngIf="student.photo && !student.photoUrl" class="student-photo-sm-placeholder cargando"></div>
+                    <div *ngIf="!student.photo && !student.photoUrl" class="student-photo-sm-placeholder" aria-hidden="true">{{ initials(student.name) }}</div>
                     <a class="hover-link" [routerLink]="['/app/estudiantes', student.id]"
                         [state]="{ origin: router.url}">
                         {{ student.nick ? student.nick : student.name }}
@@ -69,7 +70,7 @@
                 <div class="d-flex flex-column gap-2">
                     <div *ngFor="let sc of student.categories">
                         <div class="d-flex gap-2 ">
-                            <div class="mavi-tag" style="min-width: 45px; text-align: center ;">
+                            <div class="mavi-tag" style="min-width: 45px; text-align: center; align-self: flex-start;">
                                 {{ sc.category.type }}
                             </div>
 
@@ -98,11 +99,11 @@
 
                                 @if (sc.activitiesPast.length > 0) {
 
-                                <div class="collapser-divisor "
+                                <button type="button" class="collapser-divisor"
                                     (click)="sc.showPastActivities = !sc.showPastActivities">
                                     {{ sc.showPastActivities ? 'Ocultar pasadas' : 'Mostrar pasadas' }} ({{
                                     sc.activitiesPast.length }})
-                                </div>
+                                </button>
 
                                 @if (sc.showPastActivities) {
                                 <div class="max-h-80 overflow-y-auto d-flex gap-1 flex-wrap w-100">
@@ -154,7 +155,7 @@
 
                 <button class="btn btn-sm btn-attend" (click)="openPaymentModal(student)" [disabled]="student.debt <= 0"
                     [title]="student.debt <= 0 ? 'No hay deuda pendiente.' : ''">
-                    Debe {{ student.debt | currencyMX }}
+                    {{ student.debt > 0 ? 'Debe ' + (student.debt | currencyMX) : 'Sin adeudo' }}
                 </button>
 
             </div>
@@ -163,7 +164,7 @@
 
     <div class="mavi-bottom-actions">
         <div class="mavi-bottom-actions-inner">
-            <button routerLink="/app/estudiantes/nuevo" class="btn btn-secondary">
+            <button routerLink="/app/estudiantes/nuevo" class="btn btn-primary">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                     stroke="currentColor" class="size-4 me-2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />

@@ -1,24 +1,23 @@
-<div (click)="onSelectStudentActivity(studentActivity)" [ngClass]="{
-              'opacity-20 ': studentActivity.unsubscribed
-              }" class="avatar-circle" [class.no-image]="!studentActivity.student.photoUrl" data-bs-toggle="dropdown">
-    @if (studentActivity.student.photoUrl) {
-    <img [src]="studentActivity.student.photoUrl" class="w-100 h-100 object-fit-cover" />
-    }
+<button type="button" (click)="onSelectStudentActivity(studentActivity)" class="avatar-tile"
+    [class.de-baja]="studentActivity.unsubscribed" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="avatar-circle">
+        @if (studentActivity.student.photoUrl) {
+        <img [src]="studentActivity.student.photoUrl" class="w-100 h-100 object-fit-cover" alt="" />
+        } @else {
+        {{ initials(studentActivity.student.name) }}
+        }
+    </span>
 
-    <span *ngIf="studentActivity.debtActivityAmount > 0" (click)="onContextMenuOption('PAYMENT');" class="tag-debt "
+    <span *ngIf="studentActivity.debtActivityAmount > 0" class="tag-debt" title="Registrar pago"
+        (click)="$event.stopPropagation(); onContextMenuOption('PAYMENT')"
         [class.surcharge-applied]="studentActivity.surchargeApplied">
-        {{showDebt ? '¡Debe!' : (studentActivity.debtActivityAmount | currencyMX)}}
+        {{showDebt ? 'Debe' : (studentActivity.debtActivityAmount | currencyMX)}}
     </span>
 
-    <span [title]="studentActivity.student.name" class="tag-name">
-        <span style="max-width: 60px; display: inline-block; overflow: hidden; text-overflow: ellipsis;">
-            {{ studentActivity.student.nick ? studentActivity.student.nick :
-            studentActivity.student.name
-            }}
-        </span>
+    <span [title]="studentActivity.student.name" class="avatar-name">
+        {{ studentActivity.student.nick ? studentActivity.student.nick : studentActivity.student.name }}
     </span>
-</div>
-
+</button>
 
 <div class="dropdown">
     <ul class="dropdown-menu">

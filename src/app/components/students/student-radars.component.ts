@@ -125,10 +125,10 @@ export class StudentRadarsComponent {
             return [{
                 label: this.compareStudent.name,
                 data: compareData,
-                borderColor: 'red',
-                backgroundColor: 'rgba(255,0,0,0.2)',
-                pointBackgroundColor: 'red',
-                pointBorderColor: 'red',
+                borderColor: '#2563a8',
+                backgroundColor: 'rgba(37,99,168,0.15)',
+                pointBackgroundColor: '#2563a8',
+                pointBorderColor: '#2563a8',
                 fill: true
             }];
         }

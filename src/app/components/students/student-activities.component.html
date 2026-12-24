@@ -84,7 +84,7 @@
 			@if (cargo.amountRemaining) {
 			<br>
 			<div class="d-flex justify-content-end">
-				<button class="btn btn-sm btn-primary ms-2" (click)="openDiscountModal(cargo)">Aplicar
+				<button class="btn btn-sm btn-outline ms-2" (click)="openDiscountModal(cargo)">Aplicar
 					descuento</button>
 			</div>
 			}
@@ -112,7 +112,6 @@
 
 			<button (click)="unsubscribeActivity(act)" [disabled]="act.unsubscribed"
 				[title]="act.unsubscribed ? 'Esta actividad ya está dada de baja.' : ''"
-				[ngClass]="act.unsubscribed ? 'bg-gray-400 cursor-not-allowed' : 'bg-red-500 hover:bg-red-600'"
 				class="btn btn-sm btn-destructive">
 
 				<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
@@ -138,7 +137,7 @@
 </div>
 
 <div class="d-flex justify-content-center py-4">
-	<button class="btn btn-secondary" (click)="openActivityModal()">
+	<button class="btn btn-primary" (click)="openActivityModal()">
 		<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
 			class="size-4 me-2">
 			<path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -153,7 +152,7 @@
 
 <div class="mavi-bottom-actions">
 	<div class="mavi-bottom-actions-inner">
-		<button class="btn btn-secondary" (click)="openActivityModal()">
+		<button class="btn btn-primary" (click)="openActivityModal()">
 			<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
 				stroke="currentColor" class="size-4 me-2">
 				<path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />

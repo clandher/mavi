@@ -1,41 +1,92 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
-
 .login-wrapper {
-    display: flex;
-    justify-content: center;
-    align-items: center;
     min-height: 100vh;
-    padding: 20px;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background: var(--blanco);
+}
 
-    .login-card {
-        background: #1a1a1a;
-        border-radius: 5px;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+.login-marca {
+    position: relative;
+    overflow: hidden;
+    padding: 32px 24px;
+    background: var(--hondo);
+    color: #fff;
+
+    .cancha {
+        position: absolute;
+        inset: 0;
         width: 100%;
-        max-width: 420px;
-        padding: 30px 40px;
-        color: #ffffff;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+        color: rgba(255, 255, 255, .12);
+    }
 
-        .title {
-            font-size: 24px;
-            font-weight: 600;
-            text-align: center;
-            margin-bottom: 8px;
-            color: #ffffff;
-        }
+    p {
+        position: relative;
+        margin: 0;
+    }
+
+    .nombre {
+        font-size: 32px;
+        font-weight: 650;
+        font-stretch: 110%;
+        line-height: 1.1;
+    }
+
+    .lema {
+        margin-top: 8px;
+        max-width: 30ch;
+        color: #d3e2d9;
+    }
+}
+
+.login-card {
+    width: 100%;
+    max-width: 408px;
+    margin: 0 auto;
+    padding: 32px 24px;
+
+    .title {
+        margin: 0 0 24px;
+        font-size: 24px;
+        font-weight: 650;
+        font-stretch: 110%;
     }
 }
 
 .error-message {
-    margin-top: 20px;
+    margin-top: 16px;
     padding: 12px;
-    background-color: rgba(239, 68, 68, 0.1);
-    border: 1px solid rgba(239, 68, 68, 0.2);
-    border-radius: 8px;
-    color: #ef4444;
-    font-size: 13px;
+    background-color: var(--peligro-suave);
+    border-radius: var(--radio);
+    color: var(--peligro);
+    font-size: 14px;
     display: flex;
     align-items: center;
     gap: 8px;
+}
+
+@media (min-width: 768px) {
+    .login-wrapper {
+        grid-template: 1fr / minmax(0, 5fr) minmax(0, 6fr);
+    }
+
+    .login-marca {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 48px;
+
+        .nombre {
+            font-size: 48px;
+        }
+
+        .lema {
+            font-size: 18px;
+        }
+    }
+
+    .login-card {
+        align-self: center;
+    }
 }

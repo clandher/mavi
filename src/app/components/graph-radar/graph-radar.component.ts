@@ -40,23 +40,23 @@ export class GraphRadarComponent {
 
 
     public radarOptions: ChartOptions = {
-        responsive: true,
+        responsive: false,
         animation: false,
         plugins: {
             legend: {
                 display: false,
-                labels: { color: '#ff0000ff' }
+                labels: { color: '#12201a' }
             },
         },
         scales: {
             r: {
                 min: 0,
                 max: 100,
-                angleLines: { color: '#fff' },
-                grid: { color: '#fff' },
+                angleLines: { color: '#dde5e0' },
+                grid: { color: '#dde5e0' },
                 pointLabels: {
                     display: false,
-                    color: '#fff', font: { size: 11 },
+                    color: '#12201a', font: { size: 11 },
                 },
                 ticks: { display: false, },
             }
@@ -70,10 +70,10 @@ export class GraphRadarComponent {
                 label: '',
                 data,
                 fill: true,
-                borderColor: '#007bff',
-                backgroundColor: 'rgba(0,123,255,0.2)',
-                pointBackgroundColor: '#007bff',
-                pointBorderColor: '#007bff'
+                borderColor: '#0b6b3a',
+                backgroundColor: 'rgba(11,107,58,0.18)',
+                pointBackgroundColor: '#0b6b3a',
+                pointBorderColor: '#0b6b3a'
             }
         ];
         if (this.compareDatasets?.length) {

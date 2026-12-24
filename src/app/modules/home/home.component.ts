@@ -9,6 +9,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { BaseHttp } from '../../core/base-http'; // Add this import
 import { HttpClient } from '@angular/common/http';
 import { ToastrService } from 'ngx-toastr';
+import { initials } from '@app/core/helpers';
 
 @Component({
     standalone: true,
@@ -45,10 +46,7 @@ export class HomeComponent {
     }
 
     getInitials(name: string): string {
-        return name.split(' ')
-            .map(part => part[0])
-            .join('')
-            .toUpperCase();
+        return initials(name);
     }
 
     onLogoSelected(event: Event): void {
