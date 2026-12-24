@@ -1,4 +1,4 @@
-<div [formGroup]="form">
+<div [formGroup]="form" class="mavi-panel">
     <div formArrayName="schools">
         <div *ngFor="let school of schoolsArray.controls; let i = index" [formGroupName]="i" class="school-card">
             <div class="school-header">

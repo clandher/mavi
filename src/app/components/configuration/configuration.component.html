@@ -1,3 +1,4 @@
+<h1 class="page-title">Configuración</h1>
 <div class="mavi-tabs">
     <a routerLink="notificaciones" routerLinkActive="selected" class="mavi-tab" (click)="onTabClick('notificaciones')">
         Notificaciones
@@ -18,9 +19,6 @@
     @if (authService.user?.developer) {
     <a routerLink="desarrollo" routerLinkActive="selected" class="mavi-tab" (click)="onTabClick('desarrollo')">
         Desarrollo
-    </a>
-    <a routerLink="gate-control" routerLinkActive="selected" class="mavi-tab" (click)="onTabClick('gate-control')">
-        Gate control
     </a>
     }
 

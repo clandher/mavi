@@ -1,14 +1,17 @@
 .short-button {
     position: absolute;
-    right: 8px;
-    top: 4px;
-    font-size: 12px;
-    cursor: pointer;
-    color: oklch(0.985 0 0);
+    right: 0;
+    top: 2px;
     display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--acento);
 
     &:hover {
-        color: oklch(0.8 0 0);
         text-decoration: underline;
+        text-underline-offset: 3px;
     }
 }

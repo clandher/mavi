@@ -1,3 +1,4 @@
+import { token } from '@app/core/helpers';
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
@@ -40,23 +41,23 @@ export class GraphRadarComponent {
 
 
     public radarOptions: ChartOptions = {
-        responsive: true,
+        responsive: false,
         animation: false,
         plugins: {
             legend: {
                 display: false,
-                labels: { color: '#ff0000ff' }
+                labels: { color: token('tinta') }
             },
         },
         scales: {
             r: {
                 min: 0,
                 max: 100,
-                angleLines: { color: '#fff' },
-                grid: { color: '#fff' },
+                angleLines: { color: token('linea') },
+                grid: { color: token('linea') },
                 pointLabels: {
                     display: false,
-                    color: '#fff', font: { size: 11 },
+                    color: token('tinta'), font: { size: 11 },
                 },
                 ticks: { display: false, },
             }
@@ -70,10 +71,10 @@ export class GraphRadarComponent {
                 label: '',
                 data,
                 fill: true,
-                borderColor: '#007bff',
-                backgroundColor: 'rgba(0,123,255,0.2)',
-                pointBackgroundColor: '#007bff',
-                pointBorderColor: '#007bff'
+                borderColor: token('serie-1'),
+                backgroundColor: token('serie-1-area'),
+                pointBackgroundColor: token('serie-1'),
+                pointBorderColor: token('serie-1')
             }
         ];
         if (this.compareDatasets?.length) {

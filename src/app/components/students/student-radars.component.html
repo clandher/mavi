@@ -1,9 +1,9 @@
-<div *ngIf="student">
+<div *ngIf="student" class="mavi-panel">
 
 	<div class="d-flex justify-content-center gap-2 mb-3">
 		<ng-container *ngFor="let radar of radars">
 			<button (click)="selectRadar(radar)" [class.selected]="selectedRadar?.id === radar.id"
-				class="btn btn-sm btn-primary">
+				class="btn btn-sm btn-outline">
 				{{ radar.description| titlecase }}
 			</button>
 		</ng-container>
@@ -24,10 +24,3 @@
 		</app-form-group>
 	</div>
 </div>
-
-<style>
-	.selected {
-		background-color: #0056b3 !important;
-		color: white !important;
-	}
-</style>

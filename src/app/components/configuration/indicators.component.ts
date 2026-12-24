@@ -1,3 +1,4 @@
+import { token } from '@app/core/helpers';
 import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { buildUrl } from '@app/core/base-http';
@@ -32,15 +33,24 @@ export class IndicatorsComponent implements OnInit {
   financialChartData: any[] = [];
   financialChartOptions = {
     responsive: true,
+    maintainAspectRatio: false,
+    font: { family: 'Hanken Grotesk, system-ui, sans-serif' },
+    color: token('texto-2'),
     plugins: {
-      title: { display: true, text: 'Resumen financiero por fecha' }
+      // La muestra de línea conserva el trazo de cada serie.
+      legend: { labels: { boxWidth: 32, boxHeight: 0, color: token('texto-2') } },
+      title: { display: true, text: 'Cargos, pagos y descuentos por fecha', color: token('tinta'), font: { size: 15, weight: 500 as const } }
     },
     scales: {
+      x: { grid: { display: false }, ticks: { color: token('texto-2'), font: { family: 'Hanken Grotesk, system-ui, sans-serif' } } },
       y: {
+        grid: { color: token('linea') },
         ticks: {
+          color: token('texto-2'),
+          font: { family: 'Hanken Grotesk, system-ui, sans-serif' },
           callback: function(tickValue: string | number) {
             const num = typeof tickValue === 'number' ? tickValue : Number(tickValue);
-            return '$' + num.toLocaleString('es-MX', { minimumFractionDigits: 2 });
+            return '$' + num.toLocaleString('es-MX', { maximumFractionDigits: 0 });
           }
         }
       }
@@ -100,7 +110,8 @@ export class IndicatorsComponent implements OnInit {
   fetchFinancialSummaryByDate() {
     this.http.get(buildUrl('indicators/financial-summary-by-date')).subscribe((data: any) => {
       this.financialSummaryByDate = data;
-      this.prepareFinancialChartData();
+      // La gráfica se dibuja en canvas: hay que esperar a que cargue la tipografía.
+      document.fonts.ready.then(() => this.prepareFinancialChartData());
     });
   }
 
@@ -127,22 +138,26 @@ export class IndicatorsComponent implements OnInit {
       {
         label: 'Pagos',
         data: allDates.map(date => paymentsMap[date] || 0),
-        borderColor: '#42A5F5',
-        backgroundColor: 'rgba(66,165,245,0.2)',
+        borderColor: token('serie-1'),
+        backgroundColor: token('serie-1'),
         fill: false,
       },
       {
         label: 'Cargos',
         data: allDates.map(date => chargesMap[date] || 0),
-        borderColor: '#66BB6A',
-        backgroundColor: 'rgba(102,187,106,0.2)',
+        borderColor: token('serie-2'),
+        backgroundColor: token('serie-2'),
+        borderDash: [10, 6],
+        borderDashOffset: 5,
         fill: false,
       },
       {
         label: 'Descuentos',
         data: allDates.map(date => discountsMap[date] || 0),
-        borderColor: '#FFA726',
-        backgroundColor: 'rgba(255,167,38,0.2)',
+        borderColor: token('serie-3'),
+        backgroundColor: token('serie-3'),
+        borderDash: [2, 6],
+        borderDashOffset: 1,
         fill: false,
       }
     ];

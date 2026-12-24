@@ -30,8 +30,8 @@ export class LoginComponent {
 
     constructor() {
         this.loginForm = this.fb.group({
-            email: ['tsubasa@nankatsu.jp', [MaviValidators.required()]],
-            password: ['SoraWoKakeru11', [MaviValidators.required(), MaviValidators.minLength(6)]]
+            email: ['', [MaviValidators.required()]],
+            password: ['', [MaviValidators.required(), MaviValidators.minLength(6)]]
         });
     }
 

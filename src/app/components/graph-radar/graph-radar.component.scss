@@ -1,25 +1,51 @@
-.btn-radar {
-  background-color: #007bff;
-  border: none;
-  color: white;
-  height: 20px;
-  width: 20px;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 11px;
-  border-radius: 0px;
-  cursor: pointer;
+.radar {
+  position: relative;
+  width: 450px;
+  margin: auto;
+  padding: 50px;
 }
 
-.btn-radar:hover {
-  background-color: #0056b3;
+.btn-radar {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: var(--superficie);
+  border: 1px solid var(--linea-control);
+  border-radius: 4px;
+  color: var(--acento);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+
+  &:hover {
+    background: var(--acento-suave);
+    border-color: var(--acento);
+  }
 }
 
 .label {
-  color: white;
-  font-size: 11px;
+  width: 90px;
   margin-top: 2px;
+  font-size: 12px;
+  font-weight: 500;
   text-align: center;
-  width: 80px;
+}
+
+/* Los botones se colocan en pixeles sobre 450px; en celular se reduce todo junto. */
+@media (max-width: 575.98px) {
+  .radar {
+    transform: scale(.68);
+    transform-origin: top left;
+    margin: 0 -144px -144px 0;
+  }
+
+  .btn-radar {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+  }
+
+  .label {
+    font-size: 16px;
+  }
 }

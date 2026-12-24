@@ -1,3 +1,4 @@
+<div class="mavi-panel">
 <form [formGroup]="form">
     <div class="row g-3">
         <app-form-group for="nick" class="col-12 col-md-6" title="Apodo" [control]="form.get('nick')" name="nick"
@@ -83,3 +84,4 @@
 
 <app-submit [form]="form" [submit]="submit.bind(this)" [isModal]="false">
 </app-submit>
+</div>

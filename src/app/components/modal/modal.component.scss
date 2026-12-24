@@ -1,30 +1,27 @@
-$modal-bg: #111111;
-
 .modal {
-    color: #e5e7eb;
+    color: var(--tinta);
 
-    .btn-close {
-        filter: invert(1);
+    .modal-content {
+        background: var(--superficie);
+        border: 1px solid var(--linea);
+        border-radius: var(--radio-panel);
+        overflow: hidden;
     }
 
-    .modal-header {
-        background: $modal-bg;
-        border-bottom: 1px solid #262626;
-        border-radius: unset;
-        color: #e5e7eb;
+    .modal-title {
+        font-weight: 500;
+        letter-spacing: -.03em;
+    }
+
+    .modal-header,
+    .modal-footer {
+        padding: 16px 20px;
+        border-color: var(--linea);
     }
 
     .modal-body {
-        overflow-y: scroll;
+        padding: 20px;
+        overflow-y: auto;
         max-height: calc(80vh - 132px);
-        background: $modal-bg;
-        color: #e5e7eb;
-    }
-
-    .modal-footer {
-        background: $modal-bg;
-        border-top: 1px solid #262626;
-        border-radius: unset;
-        color: #e5e7eb;
     }
 }

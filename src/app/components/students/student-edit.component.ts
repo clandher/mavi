@@ -5,7 +5,7 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { BaseHttp } from '@app/core/base-http';
 import { CreateStudentDto, Student, UpdateStudentDto } from '@app/core/dto';
-import { formatDateForDisplay, setFocus, uploadStudentPhoto } from '@app/core/helpers';
+import { formatDateForDisplay, initials, setFocus, uploadStudentPhoto } from '@app/core/helpers';
 import { FormGroupComponent } from '../form-group/form-group.component';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { SubmitComponent } from '../submit/submit.component';
@@ -22,6 +22,7 @@ import { takeUntil } from 'rxjs/operators';
     selector: 'app-student-edit',
     imports: [CommonModule, FormsModule, RouterModule, FormGroupComponent, ReactiveFormsModule, SubmitComponent],
     templateUrl: './student-edit.component.html',
+    styleUrls: ['./student-edit.component.scss'],
 })
 export class StudentEditComponent {
 
@@ -40,6 +41,8 @@ export class StudentEditComponent {
 
     maxBirthdate: string = formatDateForDisplay(new Date());
     //    this.maxBirthdate = ;
+    public readonly initials = initials;
+
     constructor(
         private route: ActivatedRoute,
         private router: Router,

@@ -1,18 +1,25 @@
 .drop-placeholder {
     height: 0;
-    border-top: 1px dashed #dddddd73;
+    border-top: 2px dashed var(--acento);
     margin: 0.5rem 0;
-    transition: border-color 0.2s;
 }
 
 .btn-total-payment {
-    font-size: 11px;
     position: absolute;
-    right: 0.5rem;
-    font-size: 0.75rem;
-    border-radius: 0;
-    background-color: #fff;
+    top: 6px;
+    right: 6px;
+    height: 28px;
+    padding: 0 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--acento);
+    background: var(--acento-suave);
     border: none;
+    border-radius: 4px;
+
+    &:hover {
+        background: var(--elevado);
+    }
 }
 
 .payment-container {
@@ -23,61 +30,38 @@
 .move-controls {
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
     justify-content: center;
-    gap: 2px;
-    min-width: 32px;
-    margin-left: -10px;
-    margin-right: 10px;
+    gap: 4px;
+    margin: 0 12px 0 -4px;
 }
 
 .btn-move {
-    background: #23272f;
-    border: 1px solid #444;
-    color: #bbb;
-    font-size: 1.1rem;
-    cursor: pointer;
-    padding: 2px 0;
     width: 28px;
-    // border-radius: 4px;
-    margin-bottom: 2px;
-    transition: color 0.2s, background 0.2s, border 0.2s;
-}
+    height: 26px;
+    padding: 0;
+    background: var(--elevado);
+    border: 1px solid var(--linea);
+    border-radius: 4px;
+    color: var(--texto-2);
+    font-size: 11px;
 
-.btn-move:disabled {
-    color: #444;
-    cursor: not-allowed;
-    background: #23272f;
-    border: 1px solid #23272f;
-}
+    &:hover:not(:disabled) {
+        color: var(--acento);
+        border-color: var(--acento);
+    }
 
-.btn-move:hover:not(:disabled) {
-    color: #fff;
-    background: #333a45;
-    border: 1px solid #666;
+    &:disabled {
+        color: var(--texto-3);
+        cursor: not-allowed;
+    }
 }
 
 .payment-draggable {
-    transition: box-shadow 0.2s;
-    cursor: pointer;
-}
+    cursor: grab;
 
-.payment-draggable.dragging {
-    opacity: 1;
-    box-shadow: 0 0 12px #23272fcc;
-    border: 1px dashed #444;
-    background: #23272f;
-    z-index: 2;
-}
-
-.payment-draggable.drag-over {
-    box-shadow: 0 0 16px #23272fcc;
-    border: 1px solid #666;
-    background: #333a45;
-}
-
-.payment-draggable:active,
-.payment-draggable.dragging {
-    box-shadow: 0 0 8px #23272f66;
-    background: #23272f;
+    &.dragging,
+    &.drag-over {
+        border-color: var(--acento);
+        background: var(--acento-suave);
+    }
 }

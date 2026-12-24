@@ -1,38 +1,41 @@
-<div class="dashboard-container">
-    <header class="dashboard-header">
-        <label for="logoUpload" class="logo-label">
-            <img *ngIf="logoUrl" class="logo" [src]="logoUrl" alt="Logo">
-            <div *ngIf="!logoUrl" class="logo logo-placeholder">
-                +
-            </div>
+<header class="nav-app">
+    <div class="marca">
+        <label for="logoUpload" class="logo-label" title="Cambiar logo">
+            <img *ngIf="logoUrl" class="logo" [src]="logoUrl" alt="Logo de la academia">
+            <span *ngIf="!logoUrl" class="logo logo-vacio">+</span>
             <input id="logoUpload" type="file" accept="image/*" (change)="onLogoSelected($event)" hidden>
         </label>
+        <span class="academia">{{ school?.description || 'Mavi' }}</span>
+    </div>
 
-        <div class="header-left">
-            <nav class="main-nav">
-                <ul>
-                    <li><a routerLink="/app/actividades" routerLinkActive="active">Actividades</a></li>
-                    <li><a routerLink="/app/estudiantes" routerLinkActive="active">Estudiantes</a></li>
-                    <li><a routerLink="/app/configuración" routerLinkActive="active">Configuración</a></li>
-                </ul>
-            </nav>
-        </div>
+    <nav class="main-nav" aria-label="Principal">
+        <a routerLink="/app/actividades" routerLinkActive="active" ariaCurrentWhenActive="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8 14h3M8 17.5h7"/></svg>
+            Actividades
+        </a>
+        <a routerLink="/app/estudiantes" routerLinkActive="active" ariaCurrentWhenActive="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.6c2.1.8 3.5 2.700 3.500 5.400"/></svg>
+            Estudiantes
+        </a>
+        <a routerLink="/app/configuración" routerLinkActive="active" ariaCurrentWhenActive="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg>
+            Configuración
+        </a>
+    </nav>
 
-        @if (authService.user) {
-        <button class="user-menu-toggle" data-bs-toggle="dropdown">
+    @if (authService.user) {
+    <div class="usuario">
+        <button class="user-menu-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="iniciales" aria-hidden="true">{{ getInitials(authService.user.name) }}</span>
             <span class="user-name">{{ authService.user.name }}</span>
-            <span class="menu-icon">▼</span>
         </button>
+        <ul class="dropdown-menu">
+            <li><button class="dropdown-item" (click)="logout()">Cerrar sesión</button></li>
+        </ul>
+    </div>
+    }
+</header>
 
-        <div class="dropdown">
-            <ul class="dropdown-menu">
-                <li><button class="dropdown-item" (click)="logout()">Cerrar sesión</button></li>
-            </ul>
-        </div>
-        }
-    </header>
-    <br>
-    <main class="dashboard-content">
-        <router-outlet></router-outlet>
-    </main>
-</div>
+<main class="contenido">
+    <router-outlet></router-outlet>
+</main>

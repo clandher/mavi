@@ -1,33 +1,24 @@
 .category-selector {
-    width: 100%;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    background: #18181b;
-    padding: 6px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    background-color: #101010;
+    gap: 8px;
+    max-width: 420px;
+    margin-bottom: 12px;
 
     .category-btn {
-        background: #23232a;
-         background-color: rgb(22, 22, 22);
-        color: #e5e7eb;
-        border: none;
-        padding: 0.5rem 0.75rem;
-        transition: background 0.2s, color 0.2s;
-        outline: none;
-        box-shadow: none;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        background: var(--superficie);
+        border: 1px solid var(--linea-control);
+        border-radius: var(--radio);
+        color: var(--tinta);
 
         &:hover {
-            background: #262626;
-            color: #fff;
-        }
-
-        &:active {
-            background: #262626;
+            background: var(--elevado);
+            border-color: var(--linea-control);
         }
     }
 
@@ -42,20 +33,22 @@
 
     .category-select {
         width: 100%;
-        text-align: center;
-        background-color: rgb(22, 22, 22);
-        color: #e5e7eb;
-        border: 1.5px solid #262626;
-        font-size: 1rem;
-        outline: none;
-        box-shadow: none;
-        transition: border-color 0.2s, box-shadow 0.2s;
-        appearance: none;
-        height: 36px;
+        height: 40px;
+        padding: 0 12px;
+        background-color: var(--superficie);
+        color: var(--tinta);
+        border: 1px solid var(--linea-control);
+        border-radius: var(--radio);
+        font-weight: 500;
 
         &:focus {
-            border-color: #60a5fa;
-            box-shadow: 0 0 0 2px #262626;
+            outline: none;
+            border-color: var(--acento);
+            box-shadow: 0 0 0 1px var(--acento);
         }
     }
+}
+
+.mavi-tabs {
+    min-width: 0;
 }

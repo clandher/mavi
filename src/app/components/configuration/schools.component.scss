@@ -2,7 +2,6 @@
     display: flex;
     flex-direction: column;
     gap: 32px;
-    color: #fff;
 }
 
 .school-card {
@@ -28,14 +27,9 @@
     height: 96px;
     border-radius: 50%;
     object-fit: cover;
-    background: #eee;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-    transition: box-shadow 0.2s;
+    background: var(--elevado);
 }
 
-.school-logo-large:hover {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
-}
 
 
 @keyframes spin {

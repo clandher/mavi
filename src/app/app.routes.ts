@@ -4,10 +4,6 @@ import { guestGuard } from '@app/core/guards/guest.guard';
 
 export const routes: Routes = [
     {
-        path: 'abrir-porton',
-        loadComponent: () => import('./components/open-gate/open-gate.component').then(m => m.OpenGateComponent)
-    },
-    {
         path: 'login',
         loadComponent: () => import('./modules/login/login.component').then(m => m.LoginComponent),
         canActivate: [guestGuard]
@@ -65,17 +61,6 @@ export const routes: Routes = [
                             { path: 'empleados', loadComponent: () => import('./components/employee/employees.component').then(m => m.EmployeesComponent) },
                             { path: 'tutores', loadComponent: () => import('./components/tutor/tutors.component').then(m => m.TutorsComponent) },
                             { path: '', redirectTo: 'categorias', pathMatch: 'full' }
-                        ]
-                    },
-                    {
-                        path: 'gate-control',
-                        loadComponent: () => import('./components/gate-control/gate-control.component').then(m => m.GateControlComponent),
-                        data: { breadcrumb: 'Gate control' },
-                        children: [
-                            { path: 'usuarios', loadComponent: () => import('./components/gate-control-users/gate-control-users.component').then(m => m.GateControlUsersComponent) },
-                            { path: 'operaciones', loadComponent: () => import('./components/gate-control-operations/gate-control-operations.component').then(m => m.GateControlOperationsComponent) },
-                            { path: 'configuración', loadComponent: () => import('./components/gate-control-configuration/gate-control-configuration.component').then(m => m.GateControlConfigurationComponent)},
-                            { path: '', redirectTo: 'usuarios', pathMatch: 'full' }
                         ]
                     },
                     {
