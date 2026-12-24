@@ -26,11 +26,12 @@
 </form>
 
 <div class="form-label">Cargos pendientes</div>
-<div class="payment-container">
+<div class="payment-container" #paymentContainer>
 	<ng-container *ngFor="let cargo of charges; let i = index">
 		<!-- Línea visual para indicar el drop antes del elemento -->
 		<div *ngIf="dragOverIndex === i && draggedIndex !== null && draggedIndex !== i" class="drop-placeholder"></div>
 		<div class="mavi-border mb-2 hovered payment-draggable" draggable="true" [class.dragging]="draggedIndex === i"
+			[class.fixed-moving]="fixedIndex === i"
 			(dragstart)="onDragStart(i)" (dragover)="onDragOver($event, i)" (dragleave)="onDragLeave(i)"
 			(drop)="onDrop(i)">
 			<div class="d-flex justify-content-start">

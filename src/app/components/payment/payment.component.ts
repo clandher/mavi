@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, ViewChild, ElementRef } from '@angular/core';
 import { LocalStorage } from '../../core/local-storage';
 import { HttpClient } from '@angular/common/http';
 import { Charge, CreatePaymentDto, StudentPayment } from '@app/core/dto';
@@ -24,6 +24,8 @@ import { ModalInjectable } from '@app/core/modal.service';
 })
 export class PaymentComponent implements OnChanges, ModalInjectable {
 
+    @ViewChild('paymentContainer') paymentContainerRef!: ElementRef<HTMLDivElement>;
+
     @Input() studentId!: number;
 
     public charges: Charge[] = [];
@@ -40,18 +42,58 @@ export class PaymentComponent implements OnChanges, ModalInjectable {
         }
     }
     
+
+    fixedIndex: number | null = null;
+
     moveChargeUp(index: number) {
         if (index > 0) {
-            [this.charges[index - 1], this.charges[index]] = [this.charges[index], this.charges[index - 1]];
-            this.updatePaymentDistribution();
+            setTimeout(() => {
+                [this.charges[index - 1], this.charges[index]] = [this.charges[index], this.charges[index - 1]];
+                this.updatePaymentDistribution();
+                this.fixedIndex = index - 1;
+                this.scrollToCharge(index - 1, 'top');
+                setTimeout(() => this.fixedIndex = null, 400);
+            }, 10);
         }
     }
 
     moveChargeDown(index: number) {
         if (index < this.charges.length - 1) {
-            [this.charges[index + 1], this.charges[index]] = [this.charges[index], this.charges[index + 1]];
-            this.updatePaymentDistribution();
+            this.fixedIndex = index;
+            setTimeout(() => {
+                [this.charges[index + 1], this.charges[index]] = [this.charges[index], this.charges[index + 1]];
+                this.updatePaymentDistribution();
+                this.fixedIndex = index + 1;
+                this.scrollToCharge(index + 1, 'bottom');
+                setTimeout(() => this.fixedIndex = null, 400);
+            }, 10);
         }
+    }
+
+    scrollToCharge(index: number, align: 'auto' | 'top' | 'bottom' = 'auto') {
+        setTimeout(() => {
+            if (!this.paymentContainerRef) return;
+            const container = this.paymentContainerRef.nativeElement;
+            const items = container.querySelectorAll('.payment-draggable');
+            const el = items[index] as HTMLElement;
+            if (el) {
+                if (align === 'top') {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else if (align === 'bottom') {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'end' });
+                } else {
+                    const elTop = el.offsetTop;
+                    const elBottom = elTop + el.offsetHeight;
+                    const viewTop = container.scrollTop;
+                    const viewBottom = viewTop + container.clientHeight;
+                    if (elTop < viewTop) {
+                        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    } else if (elBottom > viewBottom) {
+                        el.scrollIntoView({ behavior: 'smooth', block: 'end' });
+                    }
+                }
+            }
+        }, 50);
     }
 
     onDragStart(index: number) {
