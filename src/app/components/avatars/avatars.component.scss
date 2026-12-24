@@ -1,3 +1,24 @@
-::-webkit-scrollbar {
-    display: none;
-  }
+.mavi-tabs {
+	overflow-x: auto;
+	cursor: grab;
+	user-select: none;
+	scroll-behavior: smooth;
+
+	&.dragging {
+		cursor: grabbing;
+	}
+}
+
+.avatar-add {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 14px;
+	width: 100%;
+	padding: 12px 4px;
+	background: none;
+	border: 0;
+	color: var(--acento);
+	font-size: 14px;
+	font-weight: 500;
+}

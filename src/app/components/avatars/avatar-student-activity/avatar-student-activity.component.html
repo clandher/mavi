@@ -1,0 +1,54 @@
+<button type="button" (click)="onSelectStudentActivity(studentActivity)" class="avatar-tile"
+    [class.de-baja]="studentActivity.unsubscribed" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="avatar-circle">
+        @if (studentActivity.student.photoUrl) {
+        <img [src]="studentActivity.student.photoUrl" class="w-100 h-100 object-fit-cover" alt="" />
+        } @else {
+        {{ initials(studentActivity.student.name) }}
+        }
+    </span>
+
+    <span *ngIf="studentActivity.debtActivityAmount > 0" class="tag-debt" title="Registrar pago"
+        (click)="$event.stopPropagation(); onContextMenuOption('PAYMENT')"
+        [class.surcharge-applied]="studentActivity.surchargeApplied">
+        {{showDebt ? 'Debe' : (studentActivity.debtActivityAmount | currencyMX)}}
+    </span>
+
+    <span [title]="studentActivity.student.name" class="avatar-name">
+        {{ studentActivity.student.nick ? studentActivity.student.nick : studentActivity.student.name }}
+    </span>
+</button>
+
+<div class="dropdown">
+    <ul class="dropdown-menu">
+        <li class="dropdown-item">
+            <a [routerLink]="['/app/estudiantes', studentActivity.student.id, 'info']"
+                [state]="{ origin: this.router.url }">Ver detalle...</a>
+        </li>
+
+        @if(studentActivity.debtActivityAmount > 0){
+        <li class="dropdown-item" (click)="onContextMenuOption('PAYMENT');">
+            Registrar pago...
+        </li>
+        }
+
+        <li class="dropdown-item" *ngIf="!studentActivity.student.photoUrl"
+            (click)="onContextMenuOption('UPLOAD_PHOTO');">
+            Subir foto...
+        </li>
+
+        <li class="dropdown-item" (click)="onContextMenuOption('OBSERVATIONS');">
+            Observaciones...
+        </li>
+
+        <li class="dropdown-item" *ngIf="(studentActivity.unenrolledActivities?.length ?? 0) > 0">
+            Inscribir a
+            <ul class="dropdown-sub-menu">
+                <li *ngFor="let activity of studentActivity.unenrolledActivities" class="dropdown-sub-item"
+                    (click)="onInscription(  activity)">
+                    {{ activity.description }}
+                </li>
+            </ul>
+        </li>
+    </ul>
+</div>

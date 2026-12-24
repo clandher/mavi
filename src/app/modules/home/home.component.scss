@@ -1,0 +1,206 @@
+/* Celular: barra superior y navegación abajo. Escritorio: riel lateral. */
+.nav-app {
+    position: sticky;
+    top: 0;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 16px;
+    background: var(--fondo);
+    border-bottom: 1px solid var(--linea);
+    color: var(--tinta);
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.academia {
+    font-weight: 500;
+    letter-spacing: -.03em;
+    line-height: 1.2;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.logo-label {
+    flex: none;
+    cursor: pointer;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.logo-vacio {
+    border: 1px dashed var(--linea-control);
+}
+
+.main-nav {
+    position: fixed;
+    inset: auto 0 0;
+    display: flex;
+    background: var(--fondo);
+    border-top: 1px solid var(--linea);
+    padding-bottom: env(safe-area-inset-bottom);
+
+    a {
+        flex: 1;
+        height: 63px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        color: var(--texto-2);
+        font-size: 12px;
+        font-weight: 500;
+
+        &.active {
+            color: var(--acento);
+        }
+
+        &:focus-visible {
+            outline-offset: -4px;
+        }
+    }
+
+    svg {
+        flex: none;
+        width: 22px;
+        height: 22px;
+    }
+}
+
+.usuario {
+    flex: none;
+}
+
+.user-menu-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 4px;
+    background: none;
+    border: none;
+    border-radius: var(--radio);
+    color: var(--tinta);
+    font-size: 14px;
+    text-align: left;
+
+    &:hover {
+        background-color: var(--elevado);
+    }
+
+    &:focus-visible {
+        outline-color: var(--tinta);
+    }
+}
+
+.iniciales {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--elevado);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.user-name {
+    display: none;
+}
+
+.contenido {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 16px calc(var(--nav-inferior) + 104px);
+}
+
+@media (min-width: 992px) {
+    .nav-app {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: var(--nav-lateral);
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 24px;
+        padding: 20px 12px 12px;
+        border-bottom: 0;
+        border-right: 1px solid var(--linea);
+    }
+
+    .marca {
+        padding: 0 8px;
+    }
+
+    .main-nav {
+        position: static;
+        flex: 1;
+        flex-direction: column;
+        gap: 4px;
+        background: none;
+        border: 0;
+
+        a {
+            flex: none;
+            flex-direction: row;
+            justify-content: flex-start;
+            gap: 12px;
+            height: 44px;
+            padding: 0 12px;
+            border-radius: var(--radio);
+            color: var(--texto-2);
+            font-size: 15px;
+
+            &:hover {
+                background: var(--superficie);
+                color: var(--tinta);
+            }
+
+            &.active {
+                background: var(--elevado);
+                color: var(--tinta);
+            }
+
+            &:focus-visible {
+                outline-color: var(--tinta);
+                outline-offset: -2px;
+            }
+        }
+    }
+
+    .user-menu-toggle {
+        padding: 8px;
+    }
+
+    .user-name {
+        display: block;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .contenido {
+        margin-left: max(var(--nav-lateral), calc((100vw + var(--nav-lateral) - 1280px) / 2));
+        padding: 32px 32px 112px;
+    }
+}

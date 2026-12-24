@@ -1,0 +1,109 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <button type="button" class="page-back" (click)="onBack()">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+            class="size-4" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+        </svg>
+        Regresar
+    </button>
+
+    <div class="d-flex gap-2">
+        <button *ngIf="previousStudent" type="button" (click)="navigateToStudent(previousStudent.id)" class="vecino"
+            [title]="'Anterior: ' + previousStudent.name">
+            <span aria-hidden="true">‹</span>
+            <span class="avatar-circle small">
+                @if (previousStudent.photoUrl) {
+                <img [src]="previousStudent.photoUrl" class="w-100 h-100 object-fit-cover" alt="" />
+                } @else {
+                {{ initials(previousStudent.name) }}
+                }
+            </span>
+            <span class="nombre">{{ previousStudent.nick ? previousStudent.nick : previousStudent.name }}</span>
+        </button>
+        <button *ngIf="nextStudent" type="button" (click)="navigateToStudent(nextStudent.id)" class="vecino"
+            [title]="'Siguiente: ' + nextStudent.name">
+            <span class="nombre">{{ nextStudent.nick ? nextStudent.nick : nextStudent.name }}</span>
+            <span class="avatar-circle small">
+                @if (nextStudent.photoUrl) {
+                <img [src]="nextStudent.photoUrl" class="w-100 h-100 object-fit-cover" alt="" />
+                } @else {
+                {{ initials(nextStudent.name) }}
+                }
+            </span>
+            <span aria-hidden="true">›</span>
+        </button>
+    </div>
+</div>
+
+<div class="mavi-panel">
+<form [formGroup]="studentForm">
+    <div class="d-flex flex-wrap gap-3 align-items-center">
+        <label for="photo" class="photo-label">
+            <img *ngIf="studentForm.value.photoUrl; else placeholder" [src]="studentForm.value.photoUrl"
+                class="student-photo" alt="Foto">
+            <ng-template #placeholder>
+                <div class="photo-placeholder">+</div>
+            </ng-template>
+            <input id="photo" type="file" accept="image/*" (change)="onPhotoSelected($event)" hidden>
+        </label>
+
+        <app-form-group class="flex-grow-1" title="Nombre" [control]="studentForm.get('name')" name="name" required
+            placeholder="Nombre">
+            <input id="name" type="text" class="form-control" formControlName="name" placeholder="Nombre">
+        </app-form-group>
+
+        @if(!studentId){
+
+            
+            <app-form-group class="flex-grow-1" title="Fecha de nacimiento" [control]="studentForm.get('birthdate')"
+            name="birthdate" required type="date">
+            <input id="birthdate" type="date" [max]="maxBirthdate" class="form-control" formControlName="birthdate">
+        </app-form-group>
+    }
+
+    </div>
+</form>
+
+<div class="d-flex flex-wrap justify-content-end gap-2 mt-2">
+    <button *ngIf="student && student.debt > 0" type="button" (click)="openPaymentModal(student)"
+        class="btn btn-attend">
+        Debe {{ student.debt | currency:'MXN' }}
+    </button>
+
+    <app-submit [form]="studentForm" [submit]="saveStudent.bind(this)" (discard)="closeModal()" [isModal]="false">
+    </app-submit>
+</div>
+</div>
+
+<br>
+
+@if (studentForm.value.id !== 0){
+<div class="mavi-tabs">
+    <a routerLink="info" routerLinkActive="selected" [routerLinkActiveOptions]="{ exact: true }" class="mavi-tab">
+        General
+    </a>
+    <a routerLink="notificaciones" routerLinkActive="selected" class="mavi-tab">
+        Notificaciones
+    </a>
+    <a routerLink="radares" routerLinkActive="selected" [routerLinkActiveOptions]="{ exact: true }" class="mavi-tab">
+        Radares
+    </a>
+    <a routerLink="categorias" routerLinkActive="selected" [routerLinkActiveOptions]="{ exact: true }" class="mavi-tab">
+        Categorías
+    </a>
+    <a routerLink="actividades" routerLinkActive="selected" class="mavi-tab">
+        Actividades
+    </a>
+    <a routerLink="pagos" routerLinkActive="selected" class="mavi-tab">
+        Pagos
+    </a>
+    <a routerLink="ficha-tecnica" routerLinkActive="selected" class="mavi-tab">
+        Ficha técnica
+    </a>
+    <a routerLink="observaciones" routerLinkActive="selected" class="mavi-tab">
+        Observaciones
+    </a>
+</div>
+<br>
+<router-outlet></router-outlet>
+}

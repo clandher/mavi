@@ -1,6 +1,923 @@
-@import "tailwindcss";
+@use 'ngx-toastr/toastr';
 
+/* ---------- Tokens (compartidos con la landing) ----------
+   Grafito y marfil. El único color es el cobre, y solo significa adeudo. */
+:root {
+    color-scheme: dark;
+
+    --fondo: #131316;
+    --superficie: #1b1b1f;
+    --elevado: #26262b;
+    --linea: #303036;
+    --linea-control: #6e6e77;
+
+    --tinta: #f2f0eb;
+    --texto-2: #a9a7a3;
+    --texto-3: #8d8b87;
+    --inactivo: #222226;
+
+    --acento: #f2f0eb;
+    --acento-hover: #ffffff;
+    --acento-suave: #26262b;
+    --sobre-acento: #131316;
+
+    --adeudo: #e8a87c;
+    --sobre-adeudo: #131316;
+    --peligro: #f28b82;
+
+    /* Gráficas: se distinguen por tono y por trazo, no por color. */
+    --serie-1: #f2f0eb;
+    --serie-1-area: rgba(242, 240, 235, .12);
+    --serie-2: #8d8b87;
+    --serie-3: #a9a7a3;
+    --serie-3-area: rgba(169, 167, 163, .06);
+
+    --radio: 6px;
+    --radio-panel: 12px;
+
+    /* Espacio que ocupa la navegación; lo usan las barras fijas. */
+    --nav-lateral: 0px;
+    --nav-inferior: 64px;
+
+    --bs-body-bg: #131316;
+    --bs-primary: #f2f0eb;
+    --bs-primary-rgb: 242, 240, 235;
+    --bs-primary-bg-subtle: #26262b;
+    --bs-body-color: #f2f0eb;
+    --bs-body-color-rgb: 242, 240, 235;
+    --bs-secondary-color: #a9a7a3;
+    --bs-secondary-rgb: 169, 167, 163;
+    --bs-border-color: #303036;
+    --bs-font-sans-serif: 'Hanken Grotesk', system-ui, sans-serif;
+}
+
+@media (min-width: 992px) {
+    :root {
+        --nav-lateral: 232px;
+        --nav-inferior: 0px;
+    }
+}
 
 body {
-    background-color: #080808;
+    background-color: var(--fondo);
+    color: var(--tinta);
+    font-family: 'Hanken Grotesk', system-ui, sans-serif;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: 2px;
+}
+
+.page-title {
+    margin: 0 0 20px;
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -.03em;
+    line-height: 1.2;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 8px 16px;
+    height: 40px;
+    border: 1px solid transparent;
+    border-radius: var(--radio);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-wrap: nowrap;
+    transition: background-color .15s, border-color .15s, color .15s;
+
+    &:focus-visible {
+        outline: 2px solid var(--acento);
+        outline-offset: 2px;
+        box-shadow: none;
+    }
+
+    &:disabled,
+    &:disabled:hover {
+        opacity: 1;
+        background: var(--inactivo);
+        border-color: var(--inactivo);
+        color: var(--texto-3);
+        cursor: not-allowed;
+        pointer-events: auto;
+    }
+}
+
+.btn-sm {
+    height: 34px;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+.btn-xs {
+    height: 24px;
+    font-size: 12px;
+}
+
+.btn-primary,
+.btn-success {
+    background: var(--acento);
+    border-color: var(--acento);
+    color: var(--sobre-acento);
+
+    &:hover,
+    &:active,
+    &:focus-visible {
+        background: var(--acento-hover) !important;
+        border-color: var(--acento-hover) !important;
+        color: var(--sobre-acento) !important;
+    }
+
+    &:disabled:hover {
+        background: var(--inactivo) !important;
+        border-color: var(--inactivo) !important;
+        color: var(--texto-3) !important;
+    }
+}
+
+.btn-secondary,
+.btn-outline,
+.btn-back {
+    background: transparent;
+    border-color: var(--linea-control);
+    color: var(--tinta);
+
+    &:hover,
+    &:active,
+    &:focus-visible {
+        background: var(--elevado) !important;
+        border-color: var(--tinta) !important;
+        color: var(--tinta) !important;
+    }
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--acento);
+
+    &:hover {
+        background: var(--acento-suave);
+        color: var(--acento);
+    }
+}
+
+.btn-destructive {
+    background: transparent;
+    border-color: var(--linea);
+    color: var(--peligro);
+
+    &:hover,
+    &:active {
+        background: var(--elevado) !important;
+        border-color: var(--peligro) !important;
+        color: var(--peligro) !important;
+    }
+}
+
+.btn-attend {
+    background: transparent;
+    border-color: var(--adeudo);
+    color: var(--adeudo);
+
+    &:hover,
+    &:active {
+        background: var(--adeudo) !important;
+        border-color: var(--adeudo) !important;
+        color: var(--sobre-adeudo) !important;
+    }
+}
+
+.btn-secondary,
+.btn-outline,
+.btn-destructive,
+.btn-attend {
+    &:disabled:hover {
+        background: var(--inactivo) !important;
+        border-color: var(--inactivo) !important;
+        color: var(--texto-3) !important;
+    }
+}
+
+/* ---------- Formularios ---------- */
+.form-group {
+    position: relative;
+}
+
+.form-label {
+    color: var(--tinta);
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.form-control,
+.form-select {
+    width: 100%;
+    height: 40px;
+    padding: 4px 12px;
+    font-size: 15px;
+    border: 1px solid var(--linea-control);
+    background-color: var(--superficie);
+    color: var(--tinta);
+    border-radius: var(--radio);
+
+    &[disabled] {
+        background-color: var(--elevado);
+        border-color: var(--linea);
+        color: var(--texto-3);
+        cursor: not-allowed;
+    }
+
+    &::placeholder {
+        color: var(--texto-3);
+    }
+
+    &:focus {
+        outline: none;
+        color: var(--tinta);
+        background-color: var(--superficie);
+        border-color: var(--acento);
+        box-shadow: 0 0 0 1px var(--acento);
+    }
+}
+
+.form-control[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    padding: 9px;
+    margin: 0 8px 0 0;
+    border-radius: 4px;
+    display: inline-block;
+    position: relative;
+    vertical-align: middle;
+    cursor: pointer;
+
+    &+label {
+        cursor: pointer;
+    }
+
+    &:checked {
+        background: var(--acento);
+        border-color: var(--acento);
+    }
+
+    &:checked::after {
+        content: '';
+        position: absolute;
+        left: 6px;
+        top: 2px;
+        width: 6px;
+        height: 11px;
+        border: solid var(--sobre-acento);
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+    }
+}
+
+input[type="checkbox"] {
+    accent-color: var(--acento);
+}
+
+.form-control-sm {
+    padding: 2px 8px;
+    height: 34px;
+}
+
+textarea.form-control {
+    height: unset;
+    padding-block: 8px;
+}
+
+select.form-control {
+    appearance: auto;
+    -webkit-appearance: auto;
+}
+
+.form-control-error {
+    color: var(--peligro);
+    font-size: 12px;
+    min-height: 18px;
+    margin-bottom: 6px;
+}
+
+.input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 4px;
+    width: 36px;
+    height: 32px;
+    background: none;
+    border: none;
+    border-radius: var(--radio);
+    cursor: pointer;
+    color: var(--texto-2);
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+        color: var(--tinta);
+    }
+}
+
+/* ---------- Fotos y avatares ---------- */
+.student-photo-sm,
+.student-photo-sm-placeholder {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin-right: 12px;
+    border-radius: 50%;
+}
+
+.student-photo-sm {
+    object-fit: cover;
+}
+
+.student-photo-sm-placeholder {
+    position: relative;
+    display: grid;
+    place-items: center;
+    background: var(--acento-suave);
+    color: var(--acento);
+    font-size: 14px;
+    font-weight: 500;
+
+    &.cargando::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        border-top-color: var(--acento);
+        animation: girar .8s linear infinite;
+    }
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.photo-label {
+    display: flex;
+    cursor: pointer;
+    margin: 0;
+}
+
+.student-photo,
+.photo-placeholder {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.photo-placeholder,
+.logo-placeholder {
+    background: var(--elevado);
+    border: 1px dashed var(--linea-control);
+    color: var(--texto-2);
+}
+
+.logo-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+
+    &:hover {
+        background-color: var(--acento-suave);
+        color: var(--acento);
+    }
+}
+
+.logo-placeholder-large {
+    width: 88px;
+    height: 88px;
+    font-size: 1.75em;
+}
+
+.avatar-circle {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background-color: var(--elevado);
+    color: var(--acento);
+    font-size: 24px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    &.small {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+    }
+}
+
+/* ---------- Adeudos ---------- */
+.high-debt {
+    color: var(--adeudo);
+    font-weight: 500;
+}
+
+.high-paid {
+    color: var(--texto-2);
+    font-weight: 500;
+}
+
+.tag-debt {
+    padding: 4px 8px;
+    border: 1px solid var(--adeudo);
+    border-radius: 20px;
+    background: var(--fondo);
+    color: var(--adeudo);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+
+    /* Relleno: además del adeudo ya tiene recargo. */
+    &.surcharge-applied {
+        background: var(--adeudo);
+        color: var(--sobre-adeudo);
+    }
+}
+
+/* ---------- Pestañas ---------- */
+.mavi-tabs,
+.mavi-fixed-tab {
+    display: flex;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    border-bottom: 1px solid var(--linea);
+
+    .mavi-tab {
+        white-space: nowrap;
+        padding: 10px 12px;
+        margin-bottom: -1px;
+        cursor: pointer;
+        color: var(--texto-2);
+        background: none;
+        border-bottom: 2px solid transparent;
+
+        &:hover {
+            color: var(--tinta);
+        }
+
+        &.selected {
+            color: var(--acento);
+            background: none;
+            border-bottom-color: var(--acento);
+        }
+    }
+}
+
+.mavi-tabs {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/* ---------- Etiquetas ---------- */
+.mavi-tag,
+.badge {
+    min-height: 24px;
+    padding: 3px 8px;
+    border: 1px solid var(--linea);
+    border-radius: 4px;
+    background: var(--elevado);
+    color: var(--tinta);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    white-space: nowrap;
+    position: relative;
+}
+
+.mavi-tag--primary,
+.badge.bg-primary,
+.badge.bg-success {
+    background: var(--acento-suave) !important;
+    border-color: var(--linea);
+    color: var(--acento);
+}
+
+.mavi-tag--secondary,
+.mavi-tag--muted,
+.badge.bg-dark,
+.badge.bg-secondary {
+    background: var(--elevado) !important;
+    color: var(--texto-2);
+}
+
+.badge.bg-secondary {
+    white-space: normal;
+    text-align: left;
+}
+
+.badge.bg-warning {
+    background: var(--elevado) !important;
+    border-color: var(--linea-control);
+    color: var(--tinta);
+}
+
+.mavi-tag--danger,
+.badge.bg-danger {
+    background: var(--elevado) !important;
+    border-color: var(--linea);
+    color: var(--peligro);
+}
+
+.mavi-tag.border-debt {
+    color: var(--adeudo);
+
+    &.surcharge-applied {
+        border-color: var(--adeudo);
+    }
+}
+
+.selected {
+    background-color: var(--acento-suave);
+    border-color: var(--acento);
+    color: var(--tinta);
+}
+
+.badge.selected {
+    background-color: var(--acento);
+    border-color: var(--acento);
+    color: var(--sobre-acento);
+}
+
+.selected-indicator {
+    float: right;
+    font-size: 14px;
+    color: var(--texto-2);
+}
+
+/* ---------- Tarjetas ---------- */
+.mavi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+    gap: 16px;
+
+    .mavi-card {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+        background-color: var(--superficie);
+        border: 1px solid var(--linea);
+        border-radius: var(--radio-panel);
+        overflow-wrap: break-word;
+    }
+
+    .mavi-card-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: auto !important;
+        padding-top: 20px;
+
+        .w-full {
+            flex: 1;
+            width: auto;
+        }
+    }
+}
+
+.mavi-panel {
+    padding: 20px;
+    background: var(--superficie);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio-panel);
+}
+
+@media (max-width: 575.98px) {
+    .mavi-panel:has(.radar) {
+        padding: 12px 8px;
+        overflow: hidden;
+    }
+}
+
+.mavi-border {
+    border: 1px solid var(--linea);
+    border-radius: 8px;
+    padding: 16px;
+    background: var(--superficie);
+}
+
+.mavi-border.selected {
+    background-color: var(--acento-suave);
+    border-color: var(--acento);
+}
+
+.detail-row {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    .detail-label {
+        font-size: 13px;
+        color: var(--texto-2);
+    }
+}
+
+/* Lista de una sola columna (notificaciones, observaciones). */
+.mavi-grid.mavi-lista {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---------- Barra de acciones ---------- */
+.mavi-bottom-actions {
+    position: fixed;
+    left: var(--nav-lateral);
+    right: 0;
+    bottom: calc(var(--nav-inferior) + 16px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+    padding: 0 12px;
+    pointer-events: none;
+    z-index: 20;
+
+    .mavi-bottom-actions-inner {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        padding: 8px;
+        background: var(--superficie);
+        border: 1px solid var(--linea);
+        border-radius: var(--radio-panel);
+        box-shadow: none;
+        pointer-events: auto;
+
+        .btn {
+            margin: 0 !important;
+        }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .mavi-bottom-actions .mavi-bottom-actions-inner {
+        gap: 6px;
+
+        .btn {
+            height: 44px;
+            padding: 6px 10px;
+            font-size: 13px;
+        }
+
+        /* Con tres acciones no caben los iconos. */
+        &:has(.btn:nth-child(3)) .btn svg {
+            display: none;
+        }
+    }
+}
+
+/* ---------- Enlaces ---------- */
+.hover-link,
+.hover-link-external,
+.page-back {
+    color: var(--tinta);
+    cursor: pointer;
+
+    &:hover {
+        color: var(--acento);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+}
+
+.hover-link-external {
+    text-decoration: underline;
+    font-size: 13px;
+}
+
+.mavi-tag.hover-link:hover {
+    text-decoration: none;
+    border-color: currentColor;
+}
+
+.page-back {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 0;
+    background: none;
+    border: 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ---------- Menús ---------- */
+.dropdown-menu {
+    --bs-dropdown-link-active-bg: var(--acento-suave);
+    --bs-dropdown-link-active-color: var(--acento);
+    background: var(--superficie);
+    color: var(--tinta);
+    border: 1px solid var(--linea);
+    border-radius: 8px;
+    padding: 6px;
+    z-index: 30;
+    max-height: 350px;
+    overflow-y: auto;
+    font-size: 14px;
+
+    .dropdown-item {
+        padding: 8px 12px;
+        cursor: pointer;
+        border-radius: 4px;
+        color: var(--tinta);
+
+        &:hover {
+            background-color: var(--elevado);
+        }
+
+        &.selected {
+            background-color: var(--acento-suave);
+            color: var(--acento);
+        }
+
+        a {
+            display: block;
+        }
+
+        .dropdown-sub-menu {
+            margin-top: 4px;
+            border-left: 1px solid var(--linea);
+            padding-left: 8px;
+            list-style: none;
+            font-size: 13px;
+
+            .dropdown-sub-item {
+                padding: 6px 12px;
+                cursor: pointer;
+                border-radius: 4px;
+
+                &:hover {
+                    background-color: var(--acento-suave);
+                }
+            }
+        }
+    }
+}
+
+/* ---------- Fondo de los modales ---------- */
+.modal-backdrop {
+    --bs-backdrop-bg: rgba(10, 10, 12, .55);
+    --bs-backdrop-opacity: 1;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+/* ---------- Avisos ---------- */
+.toast-container {
+    font-size: 14px;
+
+    .ngx-toastr {
+        padding: 14px 16px 14px 50px;
+        background-color: var(--elevado);
+        border: 1px solid var(--linea-control);
+        border-radius: 8px;
+        box-shadow: none;
+        color: var(--tinta);
+
+        &:hover {
+            box-shadow: none;
+        }
+    }
+
+    .toast-error {
+        border-color: var(--peligro);
+    }
+}
+
+/* ---------- Utilidades ---------- */
+.text-danger {
+    color: var(--peligro) !important;
+}
+
+.text-old,
+.text-gray-500,
+.text-gray-600 {
+    color: var(--texto-2);
+}
+
+.text-sm {
+    font-size: 13px;
+}
+
+.text-xs {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.cursor-help {
+    cursor: help;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.w-full {
+    width: 100%;
+}
+
+.py-8 {
+    padding-block: 32px;
+}
+
+.size-4 {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+}
+
+.size-2 {
+    width: .5rem;
+    height: .5rem;
+}
+
+/* Barra de avance de un cargo dentro de un pago. */
+.barra-pago {
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--linea);
+
+    .previo {
+        background: var(--texto-3);
+    }
+
+    .actual {
+        background: var(--acento);
+    }
+}
+
+.spinner-border {
+    width: 1rem;
+    height: 1rem;
+    border-width: .15em;
+}
+
+/* El editor JSON solo trae tema claro. */
+.jsoneditor {
+    filter: invert(1) hue-rotate(180deg);
+    border: 1px solid var(--linea-control) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
 }
