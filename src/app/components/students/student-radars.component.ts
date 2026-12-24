@@ -1,3 +1,4 @@
+import { token } from '@app/core/helpers';
 import { Component } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
@@ -125,10 +126,11 @@ export class StudentRadarsComponent {
             return [{
                 label: this.compareStudent.name,
                 data: compareData,
-                borderColor: '#2563a8',
-                backgroundColor: 'rgba(37,99,168,0.15)',
-                pointBackgroundColor: '#2563a8',
-                pointBorderColor: '#2563a8',
+                borderColor: token('serie-3'),
+                borderDash: [6, 4],
+                backgroundColor: token('serie-3-area'),
+                pointBackgroundColor: token('serie-3'),
+                pointBorderColor: token('serie-3'),
                 fill: true
             }];
         }

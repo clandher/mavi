@@ -1,18 +1,18 @@
 .document-section {
     border: 1px dashed var(--linea-control);
     padding: 32px 24px;
-    background: var(--blanco);
+    background: var(--superficie);
     border-radius: var(--radio-panel);
 
     &:hover {
-        border-color: var(--verde);
+        border-color: var(--acento);
     }
 
     .document-file {
         border: 1px solid var(--linea-control);
 
         &:hover {
-            border-color: var(--verde);
+            border-color: var(--acento);
         }
     }
 }

@@ -9,14 +9,14 @@
 	position: relative;
 	height: 340px;
 	padding: 20px;
-	background: var(--blanco);
+	background: var(--superficie);
 	border: 1px solid var(--linea);
 	border-radius: var(--radio-panel);
 }
 
 .card {
 	padding: 20px;
-	background: var(--blanco);
+	background: var(--superficie);
 	border: 1px solid var(--linea);
 	border-radius: var(--radio-panel);
 	color: var(--tinta);
@@ -24,7 +24,7 @@
 	h2 {
 		margin: 0 0 12px;
 		font-size: 16px;
-		font-weight: 650;
+		font-weight: 500;
 	}
 }
 
@@ -41,5 +41,5 @@
 
 .value,
 .count {
-	font-weight: 600;
+	font-weight: 500;
 }

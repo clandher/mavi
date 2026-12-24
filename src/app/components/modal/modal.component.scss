@@ -2,15 +2,15 @@
     color: var(--tinta);
 
     .modal-content {
-        border: 0;
+        background: var(--superficie);
+        border: 1px solid var(--linea);
         border-radius: var(--radio-panel);
         overflow: hidden;
-        box-shadow: var(--sombra-flotante);
     }
 
     .modal-title {
-        font-weight: 650;
-        font-stretch: 110%;
+        font-weight: 500;
+        letter-spacing: -.03em;
     }
 
     .modal-header,

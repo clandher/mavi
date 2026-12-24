@@ -1,44 +1,54 @@
 @use 'ngx-toastr/toastr';
 
-/* ---------- Tokens (compartidos con la landing) ---------- */
+/* ---------- Tokens (compartidos con la landing) ----------
+   Grafito y marfil. El único color es el cobre, y solo significa adeudo. */
 :root {
-    color-scheme: light;
+    color-scheme: dark;
 
-    --verde: #0b6b3a;
-    --verde-hover: #095a31;
-    --verde-suave: #e6f2eb;
-    --hondo: #0a3322;
-    --tinta: #12201a;
-    --texto-2: #55645c;
-    --linea: #dde5e0;
-    --linea-control: #87978e;
-    --panel: #f3f6f4;
-    --blanco: #ffffff;
+    --fondo: #131316;
+    --superficie: #1b1b1f;
+    --elevado: #26262b;
+    --linea: #303036;
+    --linea-control: #6e6e77;
 
-    /* Ámbar: solo adeudo. Rojo: recargo, errores y acciones destructivas. */
-    --adeudo: #f2b705;
-    --adeudo-texto: #7a5600;
-    --adeudo-suave: #fff5d6;
-    --peligro: #b3261e;
-    --peligro-suave: #fcecea;
+    --tinta: #f2f0eb;
+    --texto-2: #a9a7a3;
+    --texto-3: #8d8b87;
+    --inactivo: #222226;
+
+    --acento: #f2f0eb;
+    --acento-hover: #ffffff;
+    --acento-suave: #26262b;
+    --sobre-acento: #131316;
+
+    --adeudo: #e8a87c;
+    --sobre-adeudo: #131316;
+    --peligro: #f28b82;
+
+    /* Gráficas: se distinguen por tono y por trazo, no por color. */
+    --serie-1: #f2f0eb;
+    --serie-1-area: rgba(242, 240, 235, .12);
+    --serie-2: #8d8b87;
+    --serie-3: #a9a7a3;
+    --serie-3-area: rgba(169, 167, 163, .06);
 
     --radio: 6px;
     --radio-panel: 12px;
-    --sombra-flotante: 0 8px 28px rgba(10, 51, 34, .16);
-    --anillo: 0 0 0 3px rgba(11, 107, 58, .22);
 
     /* Espacio que ocupa la navegación; lo usan las barras fijas. */
     --nav-lateral: 0px;
     --nav-inferior: 64px;
 
-    --bs-primary: #0b6b3a;
-    --bs-primary-rgb: 11, 107, 58;
-    --bs-primary-bg-subtle: #e6f2eb;
-    --bs-body-color: #12201a;
-    --bs-body-color-rgb: 18, 32, 26;
-    --bs-secondary-color: #55645c;
-    --bs-border-color: #dde5e0;
-    --bs-font-sans-serif: 'Archivo', system-ui, sans-serif;
+    --bs-body-bg: #131316;
+    --bs-primary: #f2f0eb;
+    --bs-primary-rgb: 242, 240, 235;
+    --bs-primary-bg-subtle: #26262b;
+    --bs-body-color: #f2f0eb;
+    --bs-body-color-rgb: 242, 240, 235;
+    --bs-secondary-color: #a9a7a3;
+    --bs-secondary-rgb: 169, 167, 163;
+    --bs-border-color: #303036;
+    --bs-font-sans-serif: 'Hanken Grotesk', system-ui, sans-serif;
 }
 
 @media (min-width: 992px) {
@@ -49,9 +59,9 @@
 }
 
 body {
-    background-color: var(--panel);
+    background-color: var(--fondo);
     color: var(--tinta);
-    font-family: 'Archivo', system-ui, sans-serif;
+    font-family: 'Hanken Grotesk', system-ui, sans-serif;
     font-size: 15px;
     font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
@@ -63,22 +73,22 @@ a {
 }
 
 :focus-visible {
-    outline: 2px solid var(--verde);
+    outline: 2px solid var(--acento);
     outline-offset: 2px;
 }
 
 .page-title {
     margin: 0 0 20px;
     font-size: 26px;
-    font-weight: 650;
-    font-stretch: 110%;
+    font-weight: 500;
+    letter-spacing: -.03em;
     line-height: 1.2;
 }
 
 /* ---------- Botones ---------- */
 .btn {
     font-family: inherit;
-    font-weight: 600;
+    font-weight: 500;
     font-size: 14px;
     padding: 8px 16px;
     height: 40px;
@@ -92,7 +102,7 @@ a {
     transition: background-color .15s, border-color .15s, color .15s;
 
     &:focus-visible {
-        outline: 2px solid var(--verde);
+        outline: 2px solid var(--acento);
         outline-offset: 2px;
         box-shadow: none;
     }
@@ -100,9 +110,9 @@ a {
     &:disabled,
     &:disabled:hover {
         opacity: 1;
-        background: #e9eeeb;
-        border-color: #e9eeeb;
-        color: #6b7a72;
+        background: var(--inactivo);
+        border-color: var(--inactivo);
+        color: var(--texto-3);
         cursor: not-allowed;
         pointer-events: auto;
     }
@@ -121,74 +131,74 @@ a {
 
 .btn-primary,
 .btn-success {
-    background: var(--verde);
-    border-color: var(--verde);
-    color: #fff;
+    background: var(--acento);
+    border-color: var(--acento);
+    color: var(--sobre-acento);
 
     &:hover,
     &:active,
     &:focus-visible {
-        background: var(--verde-hover) !important;
-        border-color: var(--verde-hover) !important;
-        color: #fff !important;
+        background: var(--acento-hover) !important;
+        border-color: var(--acento-hover) !important;
+        color: var(--sobre-acento) !important;
     }
 
     &:disabled:hover {
-        background: #e9eeeb !important;
-        border-color: #e9eeeb !important;
-        color: #6b7a72 !important;
+        background: var(--inactivo) !important;
+        border-color: var(--inactivo) !important;
+        color: var(--texto-3) !important;
     }
 }
 
 .btn-secondary,
 .btn-outline,
 .btn-back {
-    background: var(--blanco);
-    border-color: #c5d0ca;
+    background: transparent;
+    border-color: var(--linea-control);
     color: var(--tinta);
 
     &:hover,
     &:active,
     &:focus-visible {
-        background: var(--panel) !important;
-        border-color: var(--linea-control) !important;
+        background: var(--elevado) !important;
+        border-color: var(--tinta) !important;
         color: var(--tinta) !important;
     }
 }
 
 .btn-ghost {
     background: transparent;
-    color: var(--verde);
+    color: var(--acento);
 
     &:hover {
-        background: var(--verde-suave);
-        color: var(--verde);
+        background: var(--acento-suave);
+        color: var(--acento);
     }
 }
 
 .btn-destructive {
-    background: var(--blanco);
-    border-color: #e3b9b5;
+    background: transparent;
+    border-color: var(--linea);
     color: var(--peligro);
 
     &:hover,
     &:active {
-        background: var(--peligro-suave) !important;
+        background: var(--elevado) !important;
         border-color: var(--peligro) !important;
         color: var(--peligro) !important;
     }
 }
 
 .btn-attend {
-    background: var(--adeudo);
+    background: transparent;
     border-color: var(--adeudo);
-    color: var(--tinta);
+    color: var(--adeudo);
 
     &:hover,
     &:active {
-        background: #dfa800 !important;
-        border-color: #dfa800 !important;
-        color: var(--tinta) !important;
+        background: var(--adeudo) !important;
+        border-color: var(--adeudo) !important;
+        color: var(--sobre-adeudo) !important;
     }
 }
 
@@ -197,9 +207,9 @@ a {
 .btn-destructive,
 .btn-attend {
     &:disabled:hover {
-        background: #e9eeeb !important;
-        border-color: #e9eeeb !important;
-        color: #6b7a72 !important;
+        background: var(--inactivo) !important;
+        border-color: var(--inactivo) !important;
+        color: var(--texto-3) !important;
     }
 }
 
@@ -223,27 +233,27 @@ a {
     padding: 4px 12px;
     font-size: 15px;
     border: 1px solid var(--linea-control);
-    background-color: var(--blanco);
+    background-color: var(--superficie);
     color: var(--tinta);
     border-radius: var(--radio);
 
     &[disabled] {
-        background-color: var(--panel);
+        background-color: var(--elevado);
         border-color: var(--linea);
-        color: #6b7a72;
+        color: var(--texto-3);
         cursor: not-allowed;
     }
 
     &::placeholder {
-        color: #6b7a72;
+        color: var(--texto-3);
     }
 
     &:focus {
         outline: none;
         color: var(--tinta);
-        background-color: var(--blanco);
-        border-color: var(--verde);
-        box-shadow: var(--anillo);
+        background-color: var(--superficie);
+        border-color: var(--acento);
+        box-shadow: 0 0 0 1px var(--acento);
     }
 }
 
@@ -265,8 +275,8 @@ a {
     }
 
     &:checked {
-        background: var(--verde);
-        border-color: var(--verde);
+        background: var(--acento);
+        border-color: var(--acento);
     }
 
     &:checked::after {
@@ -276,14 +286,14 @@ a {
         top: 2px;
         width: 6px;
         height: 11px;
-        border: solid #fff;
+        border: solid var(--sobre-acento);
         border-width: 0 2px 2px 0;
         transform: rotate(45deg);
     }
 }
 
 input[type="checkbox"] {
-    accent-color: var(--verde);
+    accent-color: var(--acento);
 }
 
 .form-control-sm {
@@ -305,6 +315,7 @@ select.form-control {
     color: var(--peligro);
     font-size: 12px;
     min-height: 18px;
+    margin-bottom: 6px;
 }
 
 .input-container {
@@ -351,10 +362,10 @@ select.form-control {
     position: relative;
     display: grid;
     place-items: center;
-    background: var(--verde-suave);
-    color: var(--verde);
+    background: var(--acento-suave);
+    color: var(--acento);
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
 
     &.cargando::after {
         content: "";
@@ -362,7 +373,7 @@ select.form-control {
         inset: 0;
         border-radius: 50%;
         border: 2px solid transparent;
-        border-top-color: var(--verde);
+        border-top-color: var(--acento);
         animation: girar .8s linear infinite;
     }
 }
@@ -394,7 +405,7 @@ select.form-control {
 
 .photo-placeholder,
 .logo-placeholder {
-    background: var(--panel);
+    background: var(--elevado);
     border: 1px dashed var(--linea-control);
     color: var(--texto-2);
 }
@@ -406,8 +417,8 @@ select.form-control {
     border-radius: 50%;
 
     &:hover {
-        background-color: var(--verde-suave);
-        color: var(--verde);
+        background-color: var(--acento-suave);
+        color: var(--acento);
     }
 }
 
@@ -421,10 +432,10 @@ select.form-control {
     width: 88px;
     height: 88px;
     border-radius: 50%;
-    background-color: #d9eae0;
-    color: var(--verde);
+    background-color: var(--elevado);
+    color: var(--acento);
     font-size: 24px;
-    font-weight: 600;
+    font-weight: 500;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -439,28 +450,30 @@ select.form-control {
 
 /* ---------- Adeudos ---------- */
 .high-debt {
-    color: var(--adeudo-texto);
-    font-weight: 600;
+    color: var(--adeudo);
+    font-weight: 500;
 }
 
 .high-paid {
-    color: var(--verde);
-    font-weight: 600;
+    color: var(--texto-2);
+    font-weight: 500;
 }
 
 .tag-debt {
-    background: var(--adeudo);
-    color: var(--tinta);
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1;
-    padding: 5px 8px;
+    padding: 4px 8px;
+    border: 1px solid var(--adeudo);
     border-radius: 20px;
+    background: var(--fondo);
+    color: var(--adeudo);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
     white-space: nowrap;
 
+    /* Relleno: además del adeudo ya tiene recargo. */
     &.surcharge-applied {
-        background: var(--peligro);
-        color: #fff;
+        background: var(--adeudo);
+        color: var(--sobre-adeudo);
     }
 }
 
@@ -487,9 +500,9 @@ select.form-control {
         }
 
         &.selected {
-            color: var(--verde);
+            color: var(--acento);
             background: none;
-            border-bottom-color: var(--verde);
+            border-bottom-color: var(--acento);
         }
     }
 }
@@ -511,7 +524,7 @@ select.form-control {
     padding: 3px 8px;
     border: 1px solid var(--linea);
     border-radius: 4px;
-    background: var(--panel);
+    background: var(--elevado);
     color: var(--tinta);
     font-size: 12px;
     font-weight: 500;
@@ -523,16 +536,16 @@ select.form-control {
 .mavi-tag--primary,
 .badge.bg-primary,
 .badge.bg-success {
-    background: var(--verde-suave) !important;
-    border-color: #c6dfd0;
-    color: var(--verde);
+    background: var(--acento-suave) !important;
+    border-color: var(--linea);
+    color: var(--acento);
 }
 
 .mavi-tag--secondary,
 .mavi-tag--muted,
 .badge.bg-dark,
 .badge.bg-secondary {
-    background: var(--panel) !important;
+    background: var(--elevado) !important;
     color: var(--texto-2);
 }
 
@@ -542,40 +555,36 @@ select.form-control {
 }
 
 .badge.bg-warning {
-    background: #eaf1f8 !important;
-    border-color: #cadbeb;
-    color: #1f5485;
+    background: var(--elevado) !important;
+    border-color: var(--linea-control);
+    color: var(--tinta);
 }
 
 .mavi-tag--danger,
 .badge.bg-danger {
-    background: var(--peligro-suave) !important;
-    border-color: #f0cbc7;
+    background: var(--elevado) !important;
+    border-color: var(--linea);
     color: var(--peligro);
 }
 
-.border-debt {
-    background: var(--adeudo-suave);
-    border-color: #ecd48a;
-    color: var(--adeudo-texto);
+.mavi-tag.border-debt {
+    color: var(--adeudo);
 
     &.surcharge-applied {
-        background: var(--peligro-suave);
-        border-color: #f0cbc7;
-        color: var(--peligro);
+        border-color: var(--adeudo);
     }
 }
 
 .selected {
-    background-color: var(--verde-suave);
-    border-color: var(--verde);
-    color: var(--verde);
+    background-color: var(--acento-suave);
+    border-color: var(--acento);
+    color: var(--tinta);
 }
 
 .badge.selected {
-    background-color: var(--verde);
-    border-color: var(--verde);
-    color: #fff;
+    background-color: var(--acento);
+    border-color: var(--acento);
+    color: var(--sobre-acento);
 }
 
 .selected-indicator {
@@ -595,7 +604,7 @@ select.form-control {
         display: flex;
         flex-direction: column;
         padding: 20px;
-        background-color: var(--blanco);
+        background-color: var(--superficie);
         border: 1px solid var(--linea);
         border-radius: var(--radio-panel);
         overflow-wrap: break-word;
@@ -618,7 +627,7 @@ select.form-control {
 
 .mavi-panel {
     padding: 20px;
-    background: var(--blanco);
+    background: var(--superficie);
     border: 1px solid var(--linea);
     border-radius: var(--radio-panel);
 }
@@ -634,12 +643,12 @@ select.form-control {
     border: 1px solid var(--linea);
     border-radius: 8px;
     padding: 16px;
-    background: var(--blanco);
+    background: var(--superficie);
 }
 
 .mavi-border.selected {
-    background-color: var(--verde-suave);
-    border-color: var(--verde);
+    background-color: var(--acento-suave);
+    border-color: var(--acento);
 }
 
 .detail-row {
@@ -675,10 +684,10 @@ select.form-control {
         justify-content: center;
         gap: 8px;
         padding: 8px;
-        background: var(--blanco);
+        background: var(--superficie);
         border: 1px solid var(--linea);
         border-radius: var(--radio-panel);
-        box-shadow: var(--sombra-flotante);
+        box-shadow: none;
         pointer-events: auto;
 
         .btn {
@@ -712,7 +721,7 @@ select.form-control {
     cursor: pointer;
 
     &:hover {
-        color: var(--verde);
+        color: var(--acento);
         text-decoration: underline;
         text-underline-offset: 3px;
     }
@@ -742,13 +751,12 @@ select.form-control {
 
 /* ---------- Menús ---------- */
 .dropdown-menu {
-    --bs-dropdown-link-active-bg: var(--verde-suave);
-    --bs-dropdown-link-active-color: var(--verde);
-    background: var(--blanco);
+    --bs-dropdown-link-active-bg: var(--acento-suave);
+    --bs-dropdown-link-active-color: var(--acento);
+    background: var(--superficie);
     color: var(--tinta);
     border: 1px solid var(--linea);
     border-radius: 8px;
-    box-shadow: var(--sombra-flotante);
     padding: 6px;
     z-index: 30;
     max-height: 350px;
@@ -762,12 +770,12 @@ select.form-control {
         color: var(--tinta);
 
         &:hover {
-            background-color: var(--panel);
+            background-color: var(--elevado);
         }
 
         &.selected {
-            background-color: var(--verde-suave);
-            color: var(--verde);
+            background-color: var(--acento-suave);
+            color: var(--acento);
         }
 
         a {
@@ -787,7 +795,7 @@ select.form-control {
                 border-radius: 4px;
 
                 &:hover {
-                    background-color: var(--verde-suave);
+                    background-color: var(--acento-suave);
                 }
             }
         }
@@ -800,21 +808,19 @@ select.form-control {
 
     .ngx-toastr {
         padding: 14px 16px 14px 50px;
+        background-color: var(--elevado);
+        border: 1px solid var(--linea-control);
         border-radius: 8px;
-        box-shadow: var(--sombra-flotante);
-        color: #fff;
+        box-shadow: none;
+        color: var(--tinta);
 
         &:hover {
-            box-shadow: var(--sombra-flotante);
+            box-shadow: none;
         }
     }
 
-    .toast-success {
-        background-color: var(--verde);
-    }
-
     .toast-error {
-        background-color: var(--peligro);
+        border-color: var(--peligro);
     }
 }
 
@@ -877,11 +883,11 @@ select.form-control {
     background: var(--linea);
 
     .previo {
-        background: #8fbfa3;
+        background: var(--texto-3);
     }
 
     .actual {
-        background: var(--verde);
+        background: var(--acento);
     }
 }
 
@@ -891,8 +897,10 @@ select.form-control {
     border-width: .15em;
 }
 
+/* El editor JSON solo trae tema claro. */
 .jsoneditor {
-    border: 1px solid var(--linea) !important;
+    filter: invert(1) hue-rotate(180deg);
+    border: 1px solid var(--linea-control) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

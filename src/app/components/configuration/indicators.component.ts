@@ -1,3 +1,4 @@
+import { token } from '@app/core/helpers';
 import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { buildUrl } from '@app/core/base-http';
@@ -33,16 +34,20 @@ export class IndicatorsComponent implements OnInit {
   financialChartOptions = {
     responsive: true,
     maintainAspectRatio: false,
-    font: { family: 'Archivo, system-ui, sans-serif' },
-    color: '#55645c',
+    font: { family: 'Hanken Grotesk, system-ui, sans-serif' },
+    color: token('texto-2'),
     plugins: {
-      title: { display: true, text: 'Cargos, pagos y descuentos por fecha', color: '#12201a', font: { size: 15 } }
+      // La muestra de línea conserva el trazo de cada serie.
+      legend: { labels: { boxWidth: 32, boxHeight: 0, color: token('texto-2') } },
+      title: { display: true, text: 'Cargos, pagos y descuentos por fecha', color: token('tinta'), font: { size: 15, weight: 500 as const } }
     },
     scales: {
-      x: { grid: { display: false } },
+      x: { grid: { display: false }, ticks: { color: token('texto-2'), font: { family: 'Hanken Grotesk, system-ui, sans-serif' } } },
       y: {
-        grid: { color: '#dde5e0' },
+        grid: { color: token('linea') },
         ticks: {
+          color: token('texto-2'),
+          font: { family: 'Hanken Grotesk, system-ui, sans-serif' },
           callback: function(tickValue: string | number) {
             const num = typeof tickValue === 'number' ? tickValue : Number(tickValue);
             return '$' + num.toLocaleString('es-MX', { maximumFractionDigits: 0 });
@@ -133,22 +138,26 @@ export class IndicatorsComponent implements OnInit {
       {
         label: 'Pagos',
         data: allDates.map(date => paymentsMap[date] || 0),
-        borderColor: '#0b6b3a',
-        backgroundColor: '#0b6b3a',
+        borderColor: token('serie-1'),
+        backgroundColor: token('serie-1'),
         fill: false,
       },
       {
         label: 'Cargos',
         data: allDates.map(date => chargesMap[date] || 0),
-        borderColor: '#6b7a72',
-        backgroundColor: '#6b7a72',
+        borderColor: token('serie-2'),
+        backgroundColor: token('serie-2'),
+        borderDash: [10, 6],
+        borderDashOffset: 5,
         fill: false,
       },
       {
         label: 'Descuentos',
         data: allDates.map(date => discountsMap[date] || 0),
-        borderColor: '#2563a8',
-        backgroundColor: '#2563a8',
+        borderColor: token('serie-3'),
+        backgroundColor: token('serie-3'),
+        borderDash: [2, 6],
+        borderDashOffset: 1,
         fill: false,
       }
     ];

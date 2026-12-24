@@ -9,17 +9,17 @@
   width: 26px;
   height: 26px;
   padding: 0;
-  background: var(--blanco);
+  background: var(--superficie);
   border: 1px solid var(--linea-control);
   border-radius: 4px;
-  color: var(--verde);
+  color: var(--acento);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1;
 
   &:hover {
-    background: var(--verde-suave);
-    border-color: var(--verde);
+    background: var(--acento-suave);
+    border-color: var(--acento);
   }
 }
 
