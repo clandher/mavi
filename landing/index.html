@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mavi para academias de fútbol</title>
+<meta name="claude:search" content="Landing de Mavi, sistema para academias de fútbol. Explica alumnos, mensualidades, recibos y fichas técnicas, con una demostración donde se registra un pago de ejemplo y sale el recibo. Diseño en verde y blanco.">
+<meta name="description" content="Mavi lleva los alumnos, las mensualidades, los recibos y las fichas técnicas de tu academia de fútbol en un solo sistema.">
+<meta name="theme-color" content="#0a3322">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--verde:#0b6b3a;--hondo:#0a3322;--tinta:#12201a;--suave:#55645c;--linea:#dde5e0;--panel:#f3f6f4;--ambar:#f2b705;--ambar-t:#7a5600;--ambar-f:#fff5d6;--claro:#c9dcd1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--tinta);font:400 17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,dl,dd{margin:0;padding:0}
+h1,h2{font-weight:650;font-stretch:110%;letter-spacing:-.022em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(33px,4vw,50px)}
+h2{font-size:clamp(28px,3.2vw,40px)}
+h3{font-size:18px;font-weight:600;line-height:1.3}
+p{max-width:58ch;text-wrap:pretty}
+button,input{font:inherit;color:inherit}
+button,a{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:3px}
+.in{max-width:1160px;margin:auto}
+section,header,footer{padding-inline:max(5vw,18px)}
+.sec{padding-block:clamp(64px,8vw,112px)}
+.lead{color:var(--suave);margin-top:16px}
+.nota{font-size:14px;color:var(--suave)}
+.saltar{position:absolute;left:-999px}.saltar:focus{left:16px;top:12px;background:#fff;padding:10px 16px;z-index:2}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:6px;background:var(--verde);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;transition:background-color .15s}
+.btn:hover{background:#085530}
+.btn.blanco{background:#fff;color:var(--hondo)}.btn.blanco:hover{background:#e3efe8}
+[hidden]{display:none!important}
+
+header,.hero{background:var(--hondo);color:#fff}
+header .in{display:flex;align-items:center;gap:4px 28px;min-height:76px}
+.marca{font-weight:700;font-stretch:112%;font-size:24px;letter-spacing:-.03em;margin-right:auto}
+header a{color:#fff;text-decoration:none;font-size:16px;min-height:44px;display:flex;align-items:center}
+header a:hover{text-decoration:underline;text-underline-offset:6px}
+.hero{padding-top:clamp(32px,5vw,68px)}
+.hero .txt{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px clamp(32px,6vw,88px);align-items:end}
+.hero .txt p{color:var(--claro);margin-bottom:22px}
+.escena{margin-top:clamp(36px,4.5vw,60px);background:linear-gradient(var(--hondo) 72%,#fff 0);margin-inline:calc(-1*max(5vw,18px));padding-inline:max(5vw,18px)}
+
+.app{background:#fff;color:var(--tinta);border-radius:12px;overflow:hidden;border:1px solid var(--linea);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);font-size:16px;line-height:1.4;font-variant-numeric:tabular-nums;box-shadow:0 30px 60px -30px rgb(10 51 34/.45)}
+.barra{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 24px;border-bottom:1px solid var(--linea);min-height:60px}
+.barra b{font-weight:600}
+.txtbtn{border:0;background:none;color:var(--verde);font-weight:600;min-height:44px;padding:0 4px;cursor:pointer;border-radius:4px;white-space:nowrap}
+.txtbtn:hover{text-decoration:underline;text-underline-offset:4px}
+.lista{border-right:1px solid var(--linea);padding:12px}
+.al{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:64px;padding:8px 12px;border:0;border-radius:6px;background:none;text-align:left;cursor:pointer}
+.al:hover{background:var(--panel)}
+.al[aria-pressed=true]{background:#e4f0e9}
+.al b{display:block;font-weight:600}.al small{font-size:14px;color:var(--suave)}
+.est{font-size:14px;font-weight:600;padding:4px 9px;border-radius:4px;color:var(--verde);white-space:nowrap}
+.est.debe{background:var(--ambar-f);color:var(--ambar-t)}
+.cobro{padding:24px;display:flex;flex-direction:column;gap:18px;min-height:436px}
+.cobro h3{font-size:21px}
+.cargo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding-block:12px;border-bottom:1px solid var(--linea)}
+.cargo small{font-size:14px;color:var(--suave)}
+.pista{grid-column:1/-1;height:6px;border-radius:3px;background:var(--ambar);overflow:hidden}
+.pista i{display:block;height:100%;background:var(--verde);transform-origin:left;transition:transform .2s}
+.pagar{margin-top:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:end}
+.pagar label{grid-column:1/-1;font-weight:600;font-size:15px}
+.campo{display:flex;align-items:center;border:1px solid #87968d;border-radius:6px;padding-left:14px;min-height:48px}
+.campo:focus-within{outline:3px solid var(--ambar);outline-offset:1px}
+.campo input{border:0;outline:0;background:none;width:100%;height:46px;padding:0 8px}
+.aviso{grid-column:1/-1;font-size:14px;color:var(--suave);min-height:20px}.aviso.mal{color:#a3260f}
+.recibo{background:#111;color:#fff;padding:22px;border-radius:4px;outline:1px solid #fff;outline-offset:-8px}
+.recibo div{display:flex;justify-content:space-between;gap:16px;padding:6px 4px}
+.recibo span:first-child{color:#c4c4c4}.recibo span:last-child{text-align:right}
+.recibo .tot{border-top:1px solid #fff;margin-top:8px;padding-top:12px;align-items:baseline;font-weight:600}
+.recibo .tot span:first-child{color:#fff}.recibo .tot span:last-child{font-size:26px}
+.pie{margin-top:14px}
+
+.mes{margin-top:clamp(32px,4vw,52px);font-variant-numeric:tabular-nums}
+.dias,.tramos{display:grid;grid-template-columns:repeat(10,minmax(0,1fr))}
+.dias span{font-size:15px;color:var(--suave);padding:0 0 8px 2px;border-left:1px solid var(--linea);padding-left:8px}
+.tramos span{min-height:60px;display:flex;align-items:center;padding:0 clamp(8px,1.4vw,18px);font-weight:600;line-height:1.15}
+.tramos span:nth-child(1){grid-column:span 5;background:var(--verde);color:#fff;border-radius:6px 0 0 6px}
+.tramos span:nth-child(2){grid-column:span 3;background:var(--ambar)}
+.tramos span:nth-child(3){grid-column:span 2;background:var(--hondo);color:#fff;border-radius:0 6px 6px 0}
+.pasos{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 36px;margin-top:32px}
+.pasos p{color:var(--suave);margin-top:4px;font-size:16px}
+
+.gris{background:var(--panel)}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:center}
+svg{display:block;width:100%;height:auto}
+.datos{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 40px;margin-top:28px}
+dt{font-size:14px;color:var(--suave)}.datos dd{font-weight:600;font-size:19px}
+.comp{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:22px;font-weight:500;cursor:pointer}
+.comp input{width:20px;height:20px;accent-color:var(--verde);margin:0}
+
+.mas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px clamp(36px,6vw,96px)}
+.mas dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 48px}
+.mas dt{font-size:18px;font-weight:600;color:var(--tinta)}.mas dd{color:var(--suave);margin-top:4px}
+
+.fin{background:var(--verde);color:#fff}
+.fin .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(32px,6vw,88px);align-items:end}
+.fin p{color:#e0eee6}.fin .btn{margin-top:20px}
+footer{padding-block:28px;font-size:15px;color:var(--suave)}
+@media(max-width:860px){
+.hero .txt,.dos,.mas,.fin .in{grid-template-columns:minmax(0,1fr)}
+.app{grid-template-columns:minmax(0,1fr)}.lista{border-right:0;border-bottom:1px solid var(--linea)}
+.pasos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.escena{background:linear-gradient(var(--hondo) 85%,#fff 0)}}
+@media(max-width:560px){header .op{display:none}.cobro,.barra{padding-inline:18px}.lista{padding:8px 6px}
+.pasos,.mas dl{grid-template-columns:minmax(0,1fr);gap:22px}.tramos span{font-size:15px}.dias span{padding-left:5px}.datos{gap:8px 26px}
+.pagar{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header><div class="in"><span class="marca" translate="no">Mavi</span><a class="op" href="#cobranza">Cobranza</a><a class="op" href="#ficha">Ficha técnica</a><a href="#contacto">Contacto</a></div></header>
+
+<main id="contenido">
+<section class="hero"><div class="in">
+  <div class="txt">
+    <h1>Alumnos, mensualidades y recibos de tu academia, en un solo lugar</h1>
+    <div><p>Mavi genera los cargos de cada mes y te muestra quién debe. Tú registras el pago y entregas el recibo.</p>
+    <a class="btn blanco" href="#contacto">Pedir una demostración</a></div>
+  </div>
+  <div class="escena">
+    <div class="app" role="group" aria-label="Demostración de cobro con datos de ejemplo">
+      <div class="barra"><b>Estudiantes</b><button class="txtbtn" id="reiniciar" type="button">Reiniciar ejemplo</button></div>
+      <div class="lista" id="lista"></div>
+      <div class="cobro" id="cobro" aria-live="polite"></div>
+    </div>
+  </div>
+  </div></section>
+<section><div class="in"><p class="nota pie">Pruébalo: elige a un alumno con adeudo y registra su pago. Los nombres y montos son de ejemplo.</p></div></section>
+
+<section class="sec" id="cobranza"><div class="in">
+  <h2>Las mensualidades se generan solas</h2>
+  <p class="lead">Defines cada actividad una vez, con su precio, frecuencia, días de tolerancia y recargo. Mavi crea el cargo de cada alumno inscrito.</p>
+  <div class="mes" role="img" aria-label="Ejemplo de un mes: tolerancia del día 1 al 5, recargo del día 6 al 8 y pago el día 9">
+    <div class="dias"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+    <div class="tramos"><span>Tolerancia</span><span>Con recargo</span><span>Pagado</span></div>
+  </div>
+  <ol class="pasos">
+    <li><h3>Día 1, se crea el cargo</h3><p>Para todos los inscritos en la actividad.</p></li>
+    <li><h3>Hasta el día 5, tolerancia</h3><p>Tú decides cuántos días hay para pagar.</p></li>
+    <li><h3>Día 6, se suma el recargo</h3><p>Solo a quien no ha pagado, con el monto que fijaste.</p></li>
+    <li><h3>Día 9, registras el pago</h3><p>Completo o en partes. El saldo se actualiza y sale el recibo.</p></li>
+  </ol>
+</div></section>
+
+<section class="sec gris" id="ficha"><div class="in dos">
+  <svg id="radar" viewBox="-24 0 568 430" role="img" aria-label="Gráfica de ejemplo con seis habilidades de un alumno, de 0 a 100"></svg>
+  <div><h2>El avance de cada jugador, a la vista</h2>
+  <p class="lead">Califica las habilidades que te importan y compara a un alumno con otro. En su ficha también quedan fortalezas, debilidades y las observaciones del profesor.</p>
+  <dl class="datos"><div><dt>Posición</dt><dd>Delantero</dd></div><div><dt>Pierna hábil</dt><dd>Izquierda</dd></div><div><dt>Camisa</dt><dd>10</dd></div></dl>
+  <label class="comp"><input type="checkbox" id="comparar" checked>Comparar a Diego con Emilio</label></div>
+</div></section>
+
+<section class="sec"><div class="in mas">
+  <h2>Lo demás que necesitas para administrar</h2>
+  <dl>
+    <div><dt>Categorías</dt><dd>Agrupa a los alumnos por año o por nivel.</dd></div>
+    <div><dt>Descuentos</dt><dd>Becas y promociones aplicadas al cargo del alumno.</dd></div>
+    <div><dt>Documentos</dt><dd>Los archivos de cada alumno, guardados en su perfil.</dd></div>
+    <div><dt>Tutores</dt><dd>Cada alumno con su responsable, también entre hermanos.</dd></div>
+    <div><dt>Personal</dt><dd>Empleados y usuarios, cada uno con su acceso.</dd></div>
+    <div><dt>Catálogos propios</dt><dd>Actividades, observaciones y habilidades que tú defines.</dd></div>
+  </dl>
+</div></section>
+
+<section class="sec fin" id="contacto"><div class="in">
+  <h2>Velo con los datos de tu academia</h2>
+  <div><p>Cuéntanos cuántos alumnos tienes y cómo cobras hoy. Te enseñamos Mavi con tu caso.</p>
+  <a class="btn blanco" id="cta" hidden>Escribir por WhatsApp</a><p class="nota" id="falta" style="margin-top:14px">Borrador: falta poner el teléfono de contacto.</p></div>
+</div></section>
+</main>
+<footer><div class="in">Mavi, sistema para academias de fútbol</div></footer>
+
+<script>
+{
+// Teléfono de WhatsApp con lada de país, solo números. Vacío = botón oculto.
+const TEL = '';
+const $ = id => document.getElementById(id);
+if (TEL) {
+  $('cta').href = `https://wa.me/${TEL}?text=${encodeURIComponent('Hola, quiero ver una demostración de Mavi')}`;
+  $('cta').hidden = false; $('falta').remove();
+}
+
+// Demostración de cobro
+const mx = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+const inicio = () => [
+  { n: 'Diego Ramírez', c: 'Categoría 2014', cargos: [['Entrenamiento, diciembre', 500], ['Recargo', 100]] },
+  { n: 'Valeria Soto', c: 'Categoría 2015', cargos: [] },
+  { n: 'Emilio Cruz', c: 'Categoría 2014', cargos: [['Entrenamiento, noviembre', 250], ['Entrenamiento, diciembre', 500]] },
+  { n: 'Regina León', c: 'Categoría 2016', cargos: [] },
+  { n: 'Iker Mora', c: 'Categoría 2013', cargos: [['Torneo de invierno', 350]] },
+];
+let alumnos = inicio(), sel = 0, recibo = null;
+const debe = a => a.cargos.reduce((s, c) => s + c[1], 0);
+const reparte = (a, monto) => a.cargos.map(([d, m]) => { const p = Math.min(m, monto); monto -= p; return [d, m, p]; });
+
+function pintaLista() {
+  $('lista').innerHTML = alumnos.map((a, i) => `<button class="al" type="button" data-i="${i}" aria-pressed="${i === sel}"><span><b>${a.n}</b><small>${a.c}</small></span>
+    <span class="est${debe(a) ? ' debe' : ''}">${debe(a) ? 'Debe ' + mx.format(debe(a)) : 'Al corriente'}</span></button>`).join('');
+}
+function pintaCobro() {
+  const a = alumnos[sel], total = debe(a);
+  if (recibo) {
+    $('cobro').innerHTML = `<h3>Pago registrado</h3><div class="recibo"><div><b>Tu academia</b><span>Recibo de pago</span></div>
+      <div><span>Estudiante</span><span>${a.n}</span></div>${recibo.filter(r => r[2]).map(r => `<div><span>${r[0]}</span><span>${mx.format(r[2])}</span></div>`).join('')}
+      <div class="tot"><span>Total</span><span>${mx.format(recibo.reduce((s, r) => s + r[2], 0))}</span></div></div>
+      <p class="nota">${total ? `Quedan ${mx.format(total)} pendientes.` : 'Quedó al corriente.'} El recibo se descarga como imagen, con el logo de tu academia.</p>
+      ${total ? '<button class="txtbtn" type="button" id="otro" style="align-self:start">Registrar otro pago</button>' : ''}`;
+    if (total) $('otro').onclick = () => { recibo = null; pintaCobro(); $('monto').focus(); };
+    return;
+  }
+  if (!total) { $('cobro').innerHTML = `<h3>${a.n}</h3><p>No tiene cargos pendientes. Elige a un alumno con adeudo para registrar un pago.</p>`; return; }
+  $('cobro').innerHTML = `<h3>Cobrar a ${a.n}</h3><div>${a.cargos.map(([d, m]) => `<div class="cargo"><span>${d}</span><span>${mx.format(m)}</span><span class="pista"><i></i></span><small></small></div>`).join('')}</div>
+    <form class="pagar" novalidate><label for="monto">Monto a pagar</label><span class="campo">$<input id="monto" name="monto" inputmode="decimal" autocomplete="off" value="${total}"></span>
+    <button class="btn">Registrar pago</button><p class="aviso" id="aviso"></p></form>`;
+  const lee = () => { const t = $('monto').value.replace(/[,\s]/g, ''); return /^\d+(\.\d{1,2})?$/.test(t) ? +t : 0; };
+  const ve = () => {
+    const m = lee(), mal = m > total;
+    reparte(a, m).forEach(([, c, p], i) => {
+      const f = document.querySelectorAll('.cargo')[i];
+      f.querySelector('i').style.transform = `scaleX(${p / c})`;
+      f.querySelector('small').textContent = p === c ? 'Se paga completo' : `Quedan ${mx.format(c - p)}`;
+    });
+    $('aviso').className = 'aviso' + (mal ? ' mal' : '');
+    $('aviso').textContent = mal ? `El monto pasa del adeudo. Escribe ${mx.format(total)} o menos.` : m && m < total ? `Pago en partes: quedan ${mx.format(total - m)}.` : '';
+  };
+  $('monto').oninput = ve; ve();
+  document.querySelector('.pagar').onsubmit = e => {
+    e.preventDefault(); const m = lee();
+    if (!m || m > total) { $('monto').focus(); if (!m) { $('aviso').className = 'aviso mal'; $('aviso').textContent = 'Escribe un monto, por ejemplo 250.'; } return; }
+    recibo = reparte(a, m); a.cargos = recibo.map(([d, c, p]) => [d, c - p]).filter(c => c[1] > 0);
+    pintaLista(); pintaCobro();
+  };
+}
+$('lista').onclick = e => { const b = e.target.closest('.al'); if (!b) return; sel = +b.dataset.i; recibo = null; pintaLista(); pintaCobro(); document.querySelectorAll('.al')[sel].focus({ preventScroll: true }); };
+$('reiniciar').onclick = () => { alumnos = inicio(); sel = 0; recibo = null; pintaLista(); pintaCobro(); };
+pintaLista(); pintaCobro();
+
+// Gráfica de habilidades: [nombre, Diego, Emilio]
+const H = [['Velocidad', 86, 62], ['Regate', 78, 55], ['Tiro', 82, 60], ['Resistencia', 64, 84], ['Defensa', 45, 88], ['Pase', 70, 76]];
+const p = (i, r) => { const a = i * Math.PI / 3 - Math.PI / 2; return [260 + r * Math.cos(a), 215 + r * Math.sin(a)]; };
+const pol = f => H.map((h, i) => p(i, f(h)).map(v => v.toFixed(1)).join()).join(' ');
+function radar() {
+  const cmp = $('comparar').checked;
+  let r = [150, 100, 50].map(k => `<polygon points="${pol(() => k)}" fill="${k === 150 ? '#fff' : 'none'}" stroke="#cbd6cf"/>`).join('');
+  H.forEach((h, i) => { const [x, y] = p(i, 150); r += `<path d="M260 215L${x} ${y}" stroke="#cbd6cf"/>`; });
+  if (cmp) r += `<polygon points="${pol(h => h[2] * 1.5)}" fill="#f2b705" fill-opacity=".18" stroke="#b98900" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round"/>`;
+  r += `<polygon points="${pol(h => h[1] * 1.5)}" fill="#0b6b3a" fill-opacity=".22" stroke="#0b6b3a" stroke-width="3" stroke-linejoin="round"/>`;
+  H.forEach((h, i) => { const [a, b] = p(i, 168), t = i % 3 ? (i < 3 ? 'start' : 'end') : 'middle';
+    r += `<text x="${a}" y="${b + (i === 3 ? 18 : i ? 0 : -4)}" text-anchor="${t}" font-family="Archivo,sans-serif" font-size="18" fill="#12201a">${h[0]} <tspan font-weight="650" fill="#0b6b3a">${h[1]}</tspan>${cmp ? ` <tspan font-weight="650" fill="#7a5600">${h[2]}</tspan>` : ''}</text>`; });
+  if (cmp) r += '<g font-family="Archivo,sans-serif" font-size="17" font-weight="600"><text x="-20" y="24" fill="#0b6b3a">Diego</text><text x="-20" y="48" fill="#7a5600">Emilio</text></g>';
+  $('radar').innerHTML = r;
+}
+$('comparar').onchange = radar; radar();
+}
+</script>
+</body>
+</html>
