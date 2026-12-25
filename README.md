@@ -60,7 +60,9 @@ For more information on using the Angular CLI, including detailed command refere
 
 ## Cloudflare
 
-La web también se puede publicar en Cloudflare. La API es el Worker `mavi-api`, del repo `mavi-backend`, y se publica primero; la web la llama en `/backend`, en su mismo dominio.
+Cada cambio que llega a `develop` se publica solo en Cloudflare (`.github/workflows/deploy.yml`; usa los secretos `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` del repositorio). La API es el Worker `mavi-api`, del repo `mavi-backend`, y se publica primero; la web la llama en `/backend`, en su mismo dominio.
+
+Desde una computadora:
 
 ```bash
 npx wrangler login

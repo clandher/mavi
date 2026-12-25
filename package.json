@@ -8,7 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "cf:build": "ng build --configuration production,cloudflare",
-    "cf:deploy": "npm run cf:build && npx wrangler@4 deploy"
+    "cf:deploy": "npm run cf:build && npx --yes wrangler@4.177.0 deploy"
   },
   "private": true,
   "dependencies": {
