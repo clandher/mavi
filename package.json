@@ -6,7 +6,9 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "cf:build": "ng build --configuration production,cloudflare",
+    "cf:deploy": "npm run cf:build && npx wrangler@4 deploy"
   },
   "private": true,
   "dependencies": {

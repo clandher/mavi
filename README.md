@@ -57,3 +57,22 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Cloudflare
+
+La web también se puede publicar en Cloudflare. La API es el Worker `mavi-api`, del repo `mavi-backend`, y se publica primero; la web la llama en `/backend`, en su mismo dominio.
+
+```bash
+npx wrangler login
+npm run cf:deploy
+```
+
+Para probar las dos juntas en local, con los repos en carpetas vecinas:
+
+```bash
+npm run cf:build
+(cd ../mavi-backend && npm run cf:build)
+npx wrangler dev -c wrangler.jsonc -c ../mavi-backend/wrangler.jsonc
+```
+
+`npm run build` sigue igual y apunta a Render.
