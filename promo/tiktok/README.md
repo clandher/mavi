@@ -2,6 +2,8 @@
 
 16 videos verticales (1080×1920, 30 cuadros por segundo): 8 funciones de mavi en dos variantes.
 
+> La segunda versión, con voz y sin teléfono, está en [`v2`](v2/README.md). Los 16 de aquí llevan teléfono en el cierre: no publicarlos.
+
 - **A**: demostración en un celular, 17 s, música a 108 bpm.
 - **B**: texto grande con la pregunta o el problema y acercamientos a la app, 15.5 s, 120 bpm.
 
