@@ -11,7 +11,7 @@
 </style><body><svg id=bg class=a viewBox="0 0 1280 2120" width=1280 height=2120 fill=none stroke="#212126" stroke-width=5><path d="M60 60H1220V2060H60zM60 1060H1220M340 60V360H940V60M340 2060V1760H940V2060"/><circle cx=640 cy=1060 r=230 /><path d="M470 360a180 180 0 0 0 340 0M470 1760a180 180 0 0 1 340 0"/></svg><div id=st></div>
 <script src=/s/guiones.js></script><script>
 const Q=new URLSearchParams(location.search),ID=Q.get('v'),S=SPECS[ID],isA=ID.endsWith('A'),F=ID.split('-')[0];
-const BT=60/(isA?108:120),END=28,GO=23.5,DUR=END*BT;let M={};
+const BT=60/(isA?108:120),END=31,GO=23.5,DUR=END*BT;let M={};
 const cl=x=>Math.max(0,Math.min(1,x)),out=x=>1-Math.pow(1-cl(x),4),io=x=>{x=cl(x);return x<.5?8*x**4:1-Math.pow(-2*x+2,4)/2},mix=(a,b,k)=>a+(b-a)*k;
 const st=document.getElementById('st'),el=(c,css,p=st)=>{const e=document.createElement('div');e.className=c;e.style.cssText=css;p.append(e);return e};
 const src=n=>`/cap/${F}-${n}.jpg`,imgs=[];const im=(n,p,css='')=>{const e=new Image();e.src=n.startsWith('/')?n:src(n);e.style.cssText=css;p.append(e);imgs.push(e);return e};
@@ -72,7 +72,7 @@ function bEnd(){
  const m=text('Mavi',250,'left:0;right:0;top:560px;text-align:center;letter-spacing:-.05em'),l=text(S.end,66,'left:110px;width:860px;top:850px;text-align:center;line-height:1.12;font-weight:500');
  const p=el('a',`left:170px;width:740px;top:1090px;height:128px;border-radius:14px;background:#f2f0eb;color:#131316;font:600 50px/128px H;letter-spacing:-.02em;text-align:center`);p.textContent='Pide una demostración';
  const w=el('a','left:0;right:0;top:1258px;text-align:center;font:500 46px H;color:#c9c6c1;letter-spacing:-.01em');w.textContent='WhatsApp 81 3101 1122';cues.push([GO+.5,'hit']);cues.push([GO,'whoosh']);
- upd.push(b=>{const g=GO+.5;show(m,b,g,99);show(l,b,g+.5,99,.08);[[p,1.1],[w,1.4]].forEach(([e,d])=>{const k=out((b-g-d)/1);e.style.visibility=b>g+d?'visible':'hidden';e.style.opacity=k;e.style.transform=`translateY(${(1-k)*40}px)`})});
+ upd.push(b=>{const g=GO+.5;show(m,b,g,99);show(l,b,g+.3,99,.06);[[p,.5],[w,.7]].forEach(([e,d])=>{const k=out((b-g-d)/1);e.style.visibility=b>g+d?'visible':'hidden';e.style.opacity=k;e.style.transform=`translateY(${(1-k)*40}px)`})});
 }
 window.ready=(async()=>{M=await(await fetch(`/cap/${F}.json`)).json();build();await document.fonts.load('600 50px H');await document.fonts.load('500 50px H');await document.fonts.ready;await Promise.all(imgs.map(i=>i.decode()));seek(0)})();
 window.seek=t=>{const b=t/BT;upd.forEach(f=>f(b))};window.info=()=>({dur:DUR,drop:isA?4:Math.floor(S.sc.find(x=>x[2].cap)[0]),go:GO,A:isA,bt:BT,cues:cues.map(([b,k])=>[b*BT,k])});

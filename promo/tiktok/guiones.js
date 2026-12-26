@@ -31,7 +31,7 @@ window.SPECS={
  [14,{cap:'Compara a dos jugadores',cam:0}],[14.9,{tap:['r14','cmp']}],[15.4,{img:'cmp'}],[16,{cam:['r0','canvas',1.2]}],[19.3,{cap:'Y también su actitud'}],[19.8,{img:'act',ding:0}]]},
 'radar-B':{end:'El avance de cada jugador, a la vista.',sc:[
  [0,5,{w:['¿Quién es el más rápido?','¿Quién defiende mejor?']}],[5,8,{w:['No lo adivines.']}],
- [8,15,{cap:'Califícalos en cada habilidad',crop:['r0',[16,267,398,388]],swap:Array.from({length:14},(_,i)=>[1.4+i*.3,'r'+(i+1),[16,267,398,388]])}],
+ [8,15,{cap:'Califícalos en cada habilidad',crop:['r0',[16,267,398,394]],swap:Array.from({length:14},(_,i)=>[1.4+i*.3,'r'+(i+1),[16,267,398,394]])}],
  [15,23.5,{cap:'Y compáralos',crop:['r14',[16,267,398,496]],swap:[[1.5,'cmp',[16,267,398,496]]]}]]},
 'ficha-A':{end:'La ficha completa de cada jugador.',hook:'Todo lo de tu jugador, en una sola ficha.',img:'v',ev:[
  [4.5,{cap:'Posición, pierna hábil y número',img:'long',chrome:'v',scroll:0}],[5.4,{scroll:330,dur:2.6}],[8.4,{cam:['long','position',1.14,60]}],

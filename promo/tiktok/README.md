@@ -2,8 +2,8 @@
 
 16 videos verticales (1080×1920, 30 cuadros por segundo): 8 funciones de mavi en dos variantes.
 
-- **A**: demostración en un celular, 15.5 s, música a 108 bpm.
-- **B**: texto grande con la pregunta o el problema y acercamientos a la app, 14 s, 120 bpm.
+- **A**: demostración en un celular, 17 s, música a 108 bpm.
+- **B**: texto grande con la pregunta o el problema y acercamientos a la app, 15.5 s, 120 bpm.
 
 Las pantallas salen de la app real con una academia inventada. La música y los sonidos se generan en `audio.py`, así que no hay licencias de por medio.
 

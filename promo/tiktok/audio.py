@@ -27,7 +27,7 @@ root=[57,55,58,53,56,54,57,52][k]+(0 if A else 1)
 drop,go=I['drop'],I['go']; duck=np.ones(len(L))
 end=28
 music=L; 
-for bar in range(7):
+for bar in range(8):
     r,ch=P[bar%4]; b=bar*4
     if b>=24: r,ch=P[0]
     for m in ch:
