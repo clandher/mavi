@@ -1,0 +1,5 @@
+// hoja de contacto: node still.js id... 
+const {chromium}=require('playwright'),{execFileSync}=require('child_process');
+(async()=>{const b=await chromium.launch();await Promise.all(process.argv.slice(2).map(async id=>{const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log(id,e.message));p.on('console',m=>m.type()=='error'&&console.log(id,m.text()));await p.goto('http://localhost:4300/s/video.html?v='+id);await p.evaluate(()=>window.ready);
+const {dur}=await p.evaluate(()=>info());const n=14,a=[];for(let i=0;i<n;i++){const t=i==0?0:dur*(i/(n-.6));await p.evaluate(t=>seek(t),t);const f=`/tmp/w/st-${id}-${i}.jpg`;await p.screenshot({path:f,type:'jpeg',quality:80});a.push('-i',f)}
+execFileSync('ffmpeg',['-v','error','-y',...a,'-filter_complex',a.filter((_,i)=>i%2).map((_,i)=>`[${i}]scale=280:-1[v${i}];`).join('')+`${[...Array(7)].map((_,i)=>`[v${i}]`).join('')}hstack=7[x];${[...Array(7)].map((_,i)=>`[v${i+7}]`).join('')}hstack=7[y];[x][y]vstack`,`/tmp/w/sheet-${id}.jpg`]);await p.close()}));await b.close()})()
