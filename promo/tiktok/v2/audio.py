@@ -42,7 +42,7 @@ AC=[(0,[12,16,19,23]),(-3,[12,15,19,22]),(-7,[12,16,19,23]),(-5,[12,14,19,21])]
 for b in range(0,n,4):
     r,ch=AC[(b//4)%4];t=b*BT
     for j,m in enumerate(ch): put(cama,felpa(r0+r+m,min(BT*3.4,max(.3,F-t))),t+j*.018,.085,[-.4,.3,-.2,.45][j])
-    if t>=I['T0'].get('a3',I['T0'].get('b3',0))-1.2:
+    if t>=I['entra']-1.2:
         for s,d in((0,1.6),(2.5,1.1)):
             if t+s*BT<F-.3:put(cama,bajo(r0+r-12,d*BT),t+s*BT,.17)
         for s,k in((.5,1),(1.5,2),(2,3),(3,2),(3.5,1)):

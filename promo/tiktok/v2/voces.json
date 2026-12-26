@@ -1,0 +1,527 @@
+{
+"a1": [
+1,
+0.95,
+"Te pagaron en la cancha, y lo apuntaste en la mano."
+],
+"a2": [
+1,
+0.92,
+"Y luego, te lavaste las manos."
+],
+"a3": [
+1,
+0.96,
+"Con Mavi, la aplicación para academias de fútbol, registras el pago ahí mismo."
+],
+"a4": [
+1,
+0.94,
+"Diego debía setecientos pesos y te dio cuatrocientos. Quedan trescientos, y eso no se borra."
+],
+"a5": [
+1,
+0.93,
+"El recibo sale con el logo de tu academia."
+],
+"a6": [
+1,
+0.92,
+"Y la mano, ya te la puedes lavar tranquilo."
+],
+"b1": [
+2,
+0.88,
+"Profe, ya le pagué."
+],
+"b1b": [
+5,
+0.85,
+"¿Cuándo?"
+],
+"b1c": [
+2,
+0.88,
+"El otro día."
+],
+"b2": [
+5,
+0.92,
+"El otro día, no es una fecha."
+],
+"b3": [
+5,
+0.98,
+"Con Mavi, la aplicación para academias de fútbol, cada pago queda con fecha, monto y recibo."
+],
+"b4": [
+5,
+0.96,
+"Buscas a Diego, y ahí está: cuatrocientos pesos, el veintiséis de diciembre."
+],
+"b5": [
+5,
+0.95,
+"Y todavía le faltan trescientos."
+],
+"b6": [
+5,
+0.92,
+"Por fin, el otro día ya tiene fecha."
+],
+"c1": [
+1,
+0.9,
+"Mavi. Tu academia, en orden."
+],
+"cobranza-A1": [
+1,
+0.95,
+"Día primero del mes: ochenta alumnos, ochenta cargos a mano."
+],
+"cobranza-A2": [
+1,
+0.95,
+"Tú querías ser entrenador, y ahora eres contador."
+],
+"cobranza-A3": [
+1,
+0.95,
+"Con Mavi, la aplicación para academias de fútbol, los cargos del mes se hacen solos."
+],
+"cobranza-A4": [
+1,
+0.95,
+"Pones el precio una vez: seiscientos pesos, con quince días de tolerancia."
+],
+"cobranza-A5": [
+1,
+0.95,
+"Y si alguien se atrasa, el recargo también se suma solo."
+],
+"cobranza-A6": [
+1,
+0.95,
+"Y tú, de regreso a la cancha."
+],
+"cobranza-B1": [
+5,
+0.95,
+"Unos profes le temen a la final."
+],
+"cobranza-B2": [
+5,
+0.95,
+"Otros, al día primero, porque toca cobrar."
+],
+"cobranza-B3": [
+5,
+0.95,
+"Con Mavi, la aplicación para academias de fútbol, cada mensualidad se carga sola."
+],
+"cobranza-B4": [
+5,
+0.95,
+"A cada alumno le aparece la suya: seiscientos pesos."
+],
+"cobranza-B5": [
+5,
+0.95,
+"Y al que se pasa de la fecha, su recargo."
+],
+"cobranza-B6": [
+5,
+0.95,
+"Y el día primero, vuelve a ser un día cualquiera."
+],
+"deudores-A1": [
+1,
+0.95,
+"¿Quién te debe este mes? Lo tienes todo en la cabeza."
+],
+"deudores-A2": [
+1,
+0.95,
+"Junto con los uniformes, y la clave del internet."
+],
+"deudores-A3": [
+1,
+0.95,
+"Con Mavi, la aplicación para academias de fútbol, ves quién debe y cuánto, al momento."
+],
+"deudores-A4": [
+1,
+0.95,
+"El que más debe sale primero: Sebastián, mil trescientos pesos."
+],
+"deudores-A5": [
+1,
+0.95,
+"Y filtras por categoría, sin hacer cuentas."
+],
+"deudores-A6": [
+1,
+0.95,
+"Tu cabeza queda libre, para la alineación."
+],
+"deudores-B1": [
+5,
+0.88,
+"¿Quién falta de pagar?"
+],
+"deudores-B2": [
+8,
+0.89,
+"Creo que Diego."
+],
+"deudores-B3": [
+5,
+0.88,
+"¿Crees?"
+],
+"deudores-B4": [
+5,
+0.95,
+"Con un creo, no se cobra."
+],
+"deudores-B5": [
+5,
+0.95,
+"Con Mavi, la aplicación para academias de fútbol, sabes quién debe y cuánto."
+],
+"deudores-B6": [
+5,
+0.95,
+"Tocas mostrar total, y ahí está: Diego, setecientos pesos."
+],
+"deudores-B7": [
+5,
+0.95,
+"Y ya nadie tiene que adivinar."
+],
+"radar-A1": [
+1,
+0.95,
+"Según su papá, Mateo ya está listo para el mundial."
+],
+"radar-A2": [
+1,
+0.95,
+"Según su defensa, todavía no."
+],
+"radar-A3": [
+1,
+0.95,
+"Con Mavi, la aplicación para academias de fútbol, calificas cada habilidad con un toque."
+],
+"radar-A4": [
+1,
+0.95,
+"Velocidad, pase, tiro y defensa, todo en una sola gráfica."
+],
+"radar-A5": [
+1,
+0.95,
+"Y la comparas con la de otro jugador."
+],
+"radar-A6": [
+1,
+0.95,
+"Al mundial le falta. Pero ya sabes qué entrenar."
+],
+"radar-B1": [
+2,
+0.89,
+"¿Cómo va mi hijo, profe?"
+],
+"radar-B2": [
+5,
+0.88,
+"Bien."
+],
+"radar-B3": [
+2,
+0.89,
+"¿Bien, cómo?"
+],
+"radar-B4": [
+5,
+0.88,
+"Pues, bien."
+],
+"radar-B5": [
+5,
+0.95,
+"Con Mavi, la aplicación para academias de fútbol, le enseñas cómo va en cada habilidad."
+],
+"radar-B6": [
+5,
+0.95,
+"Mejora en velocidad, en regate y en tiro, y la gráfica crece."
+],
+"radar-B7": [
+5,
+0.95,
+"Y también puedes calificar su actitud."
+],
+"radar-B8": [
+5,
+0.95,
+"Y así, el bien ya trae pruebas."
+],
+"ficha-A1": [
+1,
+0.88,
+"¿Mateo le pega con la zurda, o con la derecha? En la banca, nadie se acuerda."
+],
+"ficha-A2": [
+1,
+0.95,
+"Mateo, tampoco."
+],
+"ficha-A3": [
+1,
+0.95,
+"Con Mavi, la aplicación para academias de fútbol, cada jugador tiene su ficha."
+],
+"ficha-A4": [
+1,
+0.86,
+"Pierna izquierda, delantero, y con el número diez."
+],
+"ficha-A5": [
+1,
+0.95,
+"Con sus fortalezas, y lo que le falta trabajar."
+],
+"ficha-A6": [
+1,
+0.88,
+"Y Mateo ya sabe que le pega con la zurda."
+],
+"ficha-B1": [
+5,
+0.95,
+"Las notas de tus jugadores están en la libreta."
+],
+"ficha-B2": [
+5,
+0.95,
+"La libreta, en el carro. Y el carro, en el taller."
+],
+"ficha-B3": [
+5,
+0.95,
+"Con Mavi, la aplicación para academias de fútbol, tus notas quedan en la ficha de cada alumno."
+],
+"ficha-B4": [
+5,
+0.95,
+"Control del balón, liderazgo, precisión en los pases, y cada una con su fecha."
+],
+"ficha-B5": [
+5,
+0.95,
+"El carro sigue en el taller. Tus notas, ya no."
+],
+"torneo-A1": [
+1,
+0.95,
+"Hay torneo. Según tú, van once jugadores."
+],
+"torneo-A2": [
+1,
+0.95,
+"Llegaron siete, y un perro."
+],
+"torneo-A3": [
+1,
+0.95,
+"Con Mavi, la aplicación para academias de fútbol, inscribes a tu equipo desde el celular."
+],
+"torneo-A4": [
+1,
+0.95,
+"Eliges a Sebastián, a Tomás y a Regina. Guardas, y listo."
+],
+"torneo-A5": [
+1,
+0.95,
+"Su inscripción queda lista para cobrar."
+],
+"torneo-A6": [
+1,
+0.95,
+"Y el perro sigue sin inscribirse."
+],
+"torneo-B1": [
+5,
+0.88,
+"¿Quién va al torneo?"
+],
+"torneo-B2": [
+2,
+0.89,
+"Buenos días a todos."
+],
+"torneo-B3": [
+8,
+0.89,
+"¿Cuál torneo?"
+],
+"torneo-B4": [
+5,
+0.95,
+"Y así, tres días."
+],
+"torneo-B5": [
+5,
+0.95,
+"Con Mavi, la aplicación para academias de fútbol, tú armas la lista del torneo."
+],
+"torneo-B6": [
+5,
+0.95,
+"Los marcas, los guardas, y ya están inscritos."
+],
+"torneo-B7": [
+5,
+0.95,
+"Y ves a quién le falta pagar."
+],
+"torneo-B8": [
+5,
+0.95,
+"En el grupo, siguen dando los buenos días."
+],
+"descuento-A1": [
+1,
+0.95,
+"Mitad de beca, menos hermanos, más el recargo."
+],
+"descuento-A2": [
+1,
+0.95,
+"Hasta la calculadora pidió vacaciones."
+],
+"descuento-A3": [
+1,
+0.95,
+"Con Mavi, la aplicación para academias de fútbol, das becas y descuentos sin hacer cuentas."
+],
+"descuento-A4": [
+1,
+0.95,
+"Eliges beca del cincuenta por ciento."
+],
+"descuento-A5": [
+1,
+0.88,
+"De quinientos cincuenta pesos, quedan doscientos setenta y cinco."
+],
+"descuento-A6": [
+1,
+0.95,
+"Guardas, y el adeudo se ajusta solo."
+],
+"descuento-A7": [
+1,
+0.95,
+"Y la calculadora, ya puede descansar."
+],
+"descuento-B1": [
+2,
+0.89,
+"¿Y mi descuento de hermanos?"
+],
+"descuento-B2": [
+5,
+0.88,
+"¿Los dos entrenan aquí?"
+],
+"descuento-B3": [
+2,
+0.89,
+"Los tres, profe."
+],
+"descuento-B4": [
+5,
+0.95,
+"Con Mavi, la aplicación para academias de fútbol, cada descuento queda guardado con su motivo."
+],
+"descuento-B5": [
+5,
+0.95,
+"Por hermanos, veinte por ciento. Por beca, cincuenta."
+],
+"descuento-B6": [
+5,
+0.95,
+"La resta la hace Mavi, y el adeudo baja solo."
+],
+"descuento-B7": [
+5,
+0.95,
+"Al tercer hermano, ese sí, apréndete el nombre."
+],
+"numeros-A1": [
+1,
+0.95,
+"Este es el Excel de tu academia. Este también."
+],
+"numeros-A2": [
+1,
+0.95,
+"Y este es el bueno, creo."
+],
+"numeros-A3": [
+1,
+0.95,
+"Con Mavi, la aplicación para academias de fútbol, los números ya están hechos."
+],
+"numeros-A4": [
+1,
+0.95,
+"Cargaste veintiséis mil ochocientos pesos, y ya cobraste veinte mil quinientos."
+],
+"numeros-A5": [
+1,
+0.95,
+"Y también ves cuánto descontaste."
+],
+"numeros-A6": [
+1,
+0.95,
+"Y el Excel final, final, por fin es el final."
+],
+"numeros-B1": [
+5,
+0.95,
+"Sumaste los recibos: veinte mil cuatrocientos."
+],
+"numeros-B2": [
+5,
+0.95,
+"Los sumaste otra vez: veinte mil seiscientos."
+],
+"numeros-B3": [
+5,
+0.95,
+"Con Mavi, la aplicación para academias de fútbol, la suma ya está hecha."
+],
+"numeros-B4": [
+5,
+0.95,
+"Son cuarenta pagos: veinte mil quinientos pesos."
+],
+"numeros-B5": [
+5,
+0.95,
+"Y también ves lo que cargaste, y lo que descontaste."
+],
+"numeros-B6": [
+5,
+0.95,
+"No eras tú. Eran los recibos."
+]
+}
