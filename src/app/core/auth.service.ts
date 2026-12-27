@@ -44,6 +44,18 @@ export class AuthService {
         return this._currentUser();
     }
 
+    /** Administra usuarios y configuración. */
+    get isAdmin(): boolean {
+        return !!this.user?.developer;
+    }
+
+    /** Alumnos y tutores solo consultan lo suyo. El permiso de verdad lo revisa la API. */
+    get isStaff(): boolean {
+        // Las sesiones abiertas antes de este cambio no guardaron los roles.
+        const roles = this.user?.roles;
+        return this.isAdmin || !roles || roles.includes('EMPLOYEE');
+    }
+
     login(credentials: { email: string; password: string }): Observable<any> {
         const authLogin = new BaseHttp('auth/login', this.http);
         return authLogin.post(credentials).pipe(

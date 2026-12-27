@@ -13,10 +13,10 @@
         Catálogos
     </a>
 
+    @if (authService.isAdmin) {
     <a routerLink="usuarios" routerLinkActive="selected" class="mavi-tab" (click)="onTabClick('usuarios')">
         Usuarios
     </a>
-    @if (authService.user?.developer) {
     <a routerLink="desarrollo" routerLinkActive="selected" class="mavi-tab" (click)="onTabClick('desarrollo')">
         Desarrollo
     </a>
