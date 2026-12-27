@@ -8,7 +8,7 @@
         }
     </span>
 
-    <span *ngIf="studentActivity.debtActivityAmount > 0" class="tag-debt" title="Registrar pago"
+    <span *ngIf="studentActivity.debtActivityAmount > 0" class="tag-debt solo-lectura" title="Registrar pago"
         (click)="$event.stopPropagation(); onContextMenuOption('PAYMENT')"
         [class.surcharge-applied]="studentActivity.surchargeApplied">
         {{showDebt ? 'Debe' : (studentActivity.debtActivityAmount | currencyMX)}}
@@ -27,17 +27,17 @@
         </li>
 
         @if(studentActivity.debtActivityAmount > 0){
-        <li class="dropdown-item" (click)="onContextMenuOption('PAYMENT');">
+        <li class="dropdown-item solo-personal" (click)="onContextMenuOption('PAYMENT');">
             Registrar pago...
         </li>
         }
 
-        <li class="dropdown-item" *ngIf="!studentActivity.student.photoUrl"
+        <li class="dropdown-item solo-personal" *ngIf="!studentActivity.student.photoUrl"
             (click)="onContextMenuOption('UPLOAD_PHOTO');">
             Subir foto...
         </li>
 
-        <li class="dropdown-item" (click)="onContextMenuOption('OBSERVATIONS');">
+        <li class="dropdown-item solo-personal" (click)="onContextMenuOption('OBSERVATIONS');">
             Observaciones...
         </li>
 

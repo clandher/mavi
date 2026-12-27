@@ -286,7 +286,7 @@ export class StudentEditComponent {
         const adjacentStudentsAPI = new BaseHttp(`students/${studentId}/adjacent`, this.http);
         adjacentStudentsAPI.get<{ previous: number | null; next: number | null }>().subscribe({
             next: (response) => {
-                if (response.previous) {
+                if (response.previous && response.previous !== studentId) {
                     const previousStudentAPI = new BaseHttp(`students/${response.previous}`, this.http);
                     previousStudentAPI.get<Student>().subscribe({
                         next: (student) => {
@@ -303,7 +303,7 @@ export class StudentEditComponent {
                     this.previousStudent = null;
                 }
 
-                if (response.next) {
+                if (response.next && response.next !== studentId) {
                     const nextStudentAPI = new BaseHttp(`students/${response.next}`, this.http);
                     nextStudentAPI.get<Student>().subscribe({
                         next: (student) => {

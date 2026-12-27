@@ -1,4 +1,5 @@
 import { CommonModule } from '@angular/common';
+import { AuthService } from '@app/core/auth.service';
 import { HttpClient } from '@angular/common/http';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
@@ -34,12 +35,12 @@ export class AvatarStudentActivityComponent {
 		private http: HttpClient,
 		public router: Router,
 		private toastr: ToastrService,
-
+		private authService: AuthService,
 	) { }
 
 	public onSelectStudentActivity(studentActivity: StudentActivityView): void {
 
-		if (!studentActivity.unenrolledActivities) {
+		if (this.authService.isStaff && !studentActivity.unenrolledActivities) {
 			this.http.get<Activity[]>(buildUrl(`students/${studentActivity.student.id}/unenrolled-activities`)).subscribe(unenrolledActivities => {
 				studentActivity.unenrolledActivities = unenrolledActivities;
 			});

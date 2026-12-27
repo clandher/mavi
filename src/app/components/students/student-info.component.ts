@@ -5,6 +5,7 @@ import { Student, UpdateStudentDto } from '@app/core/dto';
 import { FormGroupComponent } from '../form-group/form-group.component';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { AuthService } from '@app/core/auth.service';
 import { HttpClient } from '@angular/common/http';
 import { setFocus } from '@app/core/helpers';
 import { ImageHttpClient } from '@app/core/image-http-client';
@@ -37,6 +38,7 @@ export class StudentInfoComponent {
 		private fb: FormBuilder,
 		private toastr: ToastrService,
 		private modalService: ModalService,
+		private authService: AuthService,
 	) {
 		this.form = this.fb.group({
 			birthdate: [''],
@@ -63,7 +65,7 @@ export class StudentInfoComponent {
 
 		this.studentId = Number(this.route.parent!.snapshot.paramMap.get('id'));
 		this._loadStudent();
-		this._loadTutors();
+		if (this.authService.isStaff) this._loadTutors();
 
 	}
 

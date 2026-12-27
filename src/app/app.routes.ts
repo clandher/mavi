@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from '@app/core/guards/auth.guard';
+import { staffGuard } from '@app/core/guards/staff.guard';
 import { guestGuard } from '@app/core/guards/guest.guard';
 
 export const routes: Routes = [
@@ -25,6 +26,7 @@ export const routes: Routes = [
             },
             {
                 path: 'configuración',
+                canActivate: [staffGuard],
                 loadComponent: () => import('./components/configuration/configuration.component').then(m => m.ConfigurationComponent),
                 data: { breadcrumb: 'Configuración' },
                 children: [
@@ -78,6 +80,7 @@ export const routes: Routes = [
             },
             {
                 path: 'estudiantes/nuevo',
+                canActivate: [staffGuard],
                 loadComponent: () => import('./components/students/student-edit.component').then(m => m.StudentEditComponent),
                 data: { breadcrumb: 'Nuevo Estudiante' }
             },

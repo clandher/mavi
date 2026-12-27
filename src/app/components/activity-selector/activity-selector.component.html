@@ -28,7 +28,7 @@
     Esta categoría no tiene actividades asociadas.
 </div>
 
-<div class="d-flex justify-content-center py-4">
+<div class="d-flex justify-content-center py-4 solo-personal">
     <button class="btn btn-primary" (click)="showModal(0, 'Nueva actividad')">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
             class="size-4 me-2">
@@ -84,7 +84,7 @@
             {{ showDebt ? 'Mostrar total' : 'Mostrar deuda' }}
         </button>
 
-        <button class="btn btn-secondary ms-2" (click)="showModal(selectedActivity!.id, 'Editar actividad')"
+        <button class="btn btn-secondary ms-2 solo-personal" (click)="showModal(selectedActivity!.id, 'Editar actividad')"
             [disabled]="!selectedActivity" [title]="!selectedActivity ? 'Selecciona una actividad para editarla.' : ''">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                 stroke="currentColor" class="size-4 me-2">
@@ -94,7 +94,7 @@
             Editar actividad
         </button>
 
-        <button class="btn btn-primary ms-2" (click)="showModal(0, 'Nueva actividad')">
+        <button class="btn btn-primary ms-2 solo-personal" (click)="showModal(0, 'Nueva actividad')">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                 stroke="currentColor" class="size-4 me-2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />

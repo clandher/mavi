@@ -1,6 +1,6 @@
 <header class="nav-app">
     <div class="marca">
-        <label for="logoUpload" class="logo-label" title="Cambiar logo">
+        <label for="logoUpload" class="logo-label solo-lectura" title="Cambiar logo">
             <img *ngIf="logoUrl" class="logo" [src]="logoUrl" alt="Logo de la academia">
             <span *ngIf="!logoUrl" class="logo logo-vacio">+</span>
             <input id="logoUpload" type="file" accept="image/*" (change)="onLogoSelected($event)" hidden>

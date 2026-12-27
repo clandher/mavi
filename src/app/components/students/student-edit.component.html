@@ -36,7 +36,7 @@
 </div>
 
 <div class="mavi-panel">
-<form [formGroup]="studentForm">
+<form [formGroup]="studentForm" class="solo-lectura">
     <div class="d-flex flex-wrap gap-3 align-items-center">
         <label for="photo" class="photo-label">
             <img *ngIf="studentForm.value.photoUrl; else placeholder" [src]="studentForm.value.photoUrl"
@@ -66,7 +66,7 @@
 
 <div class="d-flex flex-wrap justify-content-end gap-2 mt-2">
     <button *ngIf="student && student.debt > 0" type="button" (click)="openPaymentModal(student)"
-        class="btn btn-attend">
+        class="btn btn-attend solo-lectura">
         Debe {{ student.debt | currency:'MXN' }}
     </button>
 

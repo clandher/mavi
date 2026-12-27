@@ -34,7 +34,7 @@
 					{{ document.name }}
 				</div>
 				<button
-					class="btn-close position-absolute top-0 end-0 rounded-circle p-1 text-danger shadow-sm"
+					class="btn-close solo-personal position-absolute top-0 end-0 rounded-circle p-1 text-danger shadow-sm"
 					(click)="removeDocument(i,$event)" title="Eliminar">
 					<!-- <svg class="img-fluid" style="width: 16px; height: 16px;" fill="none" stroke="currentColor"
 					stroke-width="2" viewBox="0 0 24 24">
@@ -47,7 +47,7 @@
 
 		</div>
 	</div>
-	<span class="text-secondary mt-3 fw-semibold d-flex justify-content-center gap-2">
+	<span class="solo-personal text-secondary mt-3 fw-semibold d-flex justify-content-center gap-2">
 		Arrastra aquí los documentos o haz clic para subirlos
 		<span *ngIf="documents.length > 0"> más </span>
 	</span>

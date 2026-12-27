@@ -921,3 +921,14 @@ select.form-control {
         animation-iteration-count: 1 !important;
     }
 }
+
+// Alumnos y tutores solo consultan. La API rechaza lo demás; esto evita ofrecérselo.
+.solo-consulta {
+    .solo-personal {
+        display: none !important;
+    }
+
+    .solo-lectura {
+        pointer-events: none;
+    }
+}

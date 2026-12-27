@@ -153,7 +153,7 @@
                     Ver detalle
                 </a>
 
-                <button class="btn btn-sm btn-attend" (click)="openPaymentModal(student)" [disabled]="student.debt <= 0"
+                <button class="btn btn-sm btn-attend solo-lectura" (click)="openPaymentModal(student)" [disabled]="student.debt <= 0"
                     [title]="student.debt <= 0 ? 'No hay deuda pendiente.' : ''">
                     {{ student.debt > 0 ? 'Debe ' + (student.debt | currencyMX) : 'Sin adeudo' }}
                 </button>
@@ -162,7 +162,7 @@
         </div>
     </div>
 
-    <div class="mavi-bottom-actions">
+    <div class="mavi-bottom-actions solo-personal">
         <div class="mavi-bottom-actions-inner">
             <button routerLink="/app/estudiantes/nuevo" class="btn btn-primary">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"

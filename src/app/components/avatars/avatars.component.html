@@ -13,7 +13,7 @@
 	</div>
 
 	@if (!loadingStudentActivities) {
-	<div class="col position-relative">
+	<div class="col position-relative solo-personal">
 		<button type="button" (click)="showInscription()" class="avatar-add">
 			<span class="logo-placeholder logo-placeholder-large" aria-hidden="true">+</span>
 			Inscribir
@@ -24,6 +24,6 @@
 
 <div *ngIf="selectedActivity && studentActivities.length === 0 && !loadingStudentActivities"
 	class="text-gray-500 text-center py-8">
-	Todavía no hay alumnos en esta actividad. Presiona «Inscribir» para agregarlos.
+	Todavía no hay alumnos en esta actividad. <span class="solo-personal">Presiona «Inscribir» para agregarlos.</span>
 </div>
 }

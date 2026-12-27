@@ -15,7 +15,9 @@ import { initials } from '@app/core/helpers';
     standalone: true,
     imports: [CommonModule, RouterModule],
     templateUrl: './home.component.html',
-    styleUrls: ['./home.component.scss']
+    styleUrls: ['./home.component.scss'],
+    // Ver «solo-personal» y «solo-lectura» en styles.scss.
+    host: { '[class.solo-consulta]': '!authService.isStaff' },
 })
 export class HomeComponent {
     menuOpen = false;

@@ -1,5 +1,5 @@
 <div class="mavi-panel">
-<form [formGroup]="form">
+<form [formGroup]="form" class="solo-lectura">
     <div class="row g-3">
         <app-form-group for="nick" class="col-12 col-md-6" title="Apodo" [control]="form.get('nick')" name="nick"
             placeholder="Apodo">
@@ -14,7 +14,7 @@
             <input id="curp" type="text" class="form-control text-uppercase" formControlName="curp" placeholder="CURP">
         </app-form-group>
 
-        <app-form-group for="tutorId" class="col-12 col-md-6" title="Tutor" [control]="form.get('tutorId')"
+        <app-form-group for="tutorId" class="col-12 col-md-6 solo-personal" title="Tutor" [control]="form.get('tutorId')"
             name="tutorId">
             <select id="tutorId" class="form-control" formControlName="tutorId">
                 <option [ngValue]="null">Selecciona un tutor</option>
@@ -54,7 +54,7 @@
                 [control]="form.get('wantsNotifications')">
                 <div class="d-flex gap-2 align-items-center">
                     <input id="wantsNotifications" type="checkbox" formControlName="wantsNotifications">
-                    <button class="btn btn-secondary btn-sm" (click)="showConfigurations()"
+                    <button class="btn btn-secondary btn-sm solo-personal" (click)="showConfigurations()"
                         [disabled]="!form.get('wantsNotifications')?.value">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor" class="size-4 me-2">
