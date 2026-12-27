@@ -39,5 +39,8 @@
 </header>
 
 <main class="contenido">
+    @if (authService.isStaff) {
+    <app-plan-notice />
+    }
     <router-outlet></router-outlet>
 </main>

@@ -11,12 +11,13 @@ import { SubmitComponent } from '../submit/submit.component';
 import { FormGroupComponent } from '../form-group/form-group.component';
 import { MaviValidators } from '@app/core/mavi-validators';
 import { NgxMaskDirective } from 'ngx-mask';
+import { PlanUsageComponent } from '../plan/plan-usage.component';
 
 @Component({
 	selector: 'app-schools',
 	templateUrl: './schools.component.html',
 	styleUrls: ['./schools.component.scss'],
-	imports: [NgIf, NgFor, FormsModule, ReactiveFormsModule, SubmitComponent, FormGroupComponent]
+	imports: [NgIf, NgFor, FormsModule, ReactiveFormsModule, SubmitComponent, FormGroupComponent, PlanUsageComponent]
 })
 export class SchoolsComponent implements OnDestroy {
 
