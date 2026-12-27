@@ -5,6 +5,8 @@ import { HttpClient } from '@angular/common/http';
 import { BaseHttp } from '@app/core/base-http';
 import { setFocus } from '@app/core/helpers';
 import { FormGroupComponent } from '../form-group/form-group.component';
+import { AuthService } from '@app/core/auth.service';
+import { ToastrService } from 'ngx-toastr';
 import { ModalInjectable } from '@app/core/modal.service';
 
 @Component({
@@ -26,6 +28,8 @@ export class UserPasswordComponent implements ModalInjectable {
     constructor(
         private http: HttpClient,
         private fb: FormBuilder,
+        private authService: AuthService,
+        private toastr: ToastrService,
     ) {
         this.form = this.fb.group({
             password: ['', [Validators.required, Validators.minLength(8)]]
@@ -42,5 +46,10 @@ export class UserPasswordComponent implements ModalInjectable {
             password: this.form.value.password
         }).toPromise();
         this.complete.emit(true);
+        // El servidor cierra todas las sesiones de ese usuario, también esta si es la propia.
+        if (this.userId === this.authService.user?.id) {
+            this.authService.logout();
+            this.toastr.success('Contraseña cambiada. Entra con la nueva.');
+        }
     }
 }
