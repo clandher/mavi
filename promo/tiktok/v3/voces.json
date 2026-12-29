@@ -1,0 +1,237 @@
+{
+ "pago-G1": [
+  1,
+  0.95,
+  "Te pagaron a media clase, y lo apuntaste en la mano."
+ ],
+ "pago-G2": [
+  1,
+  0.92,
+  "Y luego, te lavaste las manos."
+ ],
+ "pago-G3": [
+  1,
+  0.96,
+  "Con Mavi, la aplicación para academias, registras el pago ahí mismo."
+ ],
+ "pago-G4": [
+  1,
+  0.94,
+  "Diego debía setecientos pesos y te dio cuatrocientos. Quedan trescientos, y eso no se borra."
+ ],
+ "pago-G5": [
+  1,
+  0.92,
+  "Y la mano, ya te la puedes lavar tranquilo."
+ ],
+ "cobranza-G1": [
+  1,
+  0.95,
+  "Día primero del mes: ochenta alumnos, ochenta cargos a mano."
+ ],
+ "cobranza-G2": [
+  1,
+  0.95,
+  "Tú querías dar clases, y ahora eres contador."
+ ],
+ "cobranza-G3": [
+  1,
+  0.88,
+  "Con Mavi, la aplicación para academias, los cargos del mes se hacen solos."
+ ],
+ "cobranza-G4": [
+  1,
+  0.95,
+  "Pones el precio una vez, seiscientos pesos, y el cargo de cada alumno aparece cada mes."
+ ],
+ "cobranza-G5": [
+  1,
+  0.95,
+  "Y tú, de regreso a dar clases."
+ ],
+ "deudores-G1": [
+  1,
+  0.95,
+  "¿Quién te debe este mes? Lo tienes todo en la cabeza."
+ ],
+ "deudores-G2": [
+  1,
+  0.95,
+  "Junto con los uniformes, y la clave del internet."
+ ],
+ "deudores-G3": [
+  1,
+  0.95,
+  "Con Mavi, la aplicación para academias, ves quién debe y cuánto, al momento."
+ ],
+ "deudores-G4": [
+  1,
+  0.95,
+  "El que más debe sale primero: Sebastián, mil trescientos pesos."
+ ],
+ "deudores-G5": [
+  1,
+  0.95,
+  "Tu cabeza queda libre, para la clase de hoy."
+ ],
+ "radar-G1": [
+  2,
+  0.89,
+  "¿Cómo va mi hijo, profe?"
+ ],
+ "radar-G2": [
+  5,
+  0.88,
+  "Bien."
+ ],
+ "radar-G3": [
+  2,
+  0.89,
+  "¿Bien, cómo?"
+ ],
+ "radar-G4": [
+  5,
+  0.88,
+  "Pues, bien."
+ ],
+ "radar-G5": [
+  5,
+  0.95,
+  "Con Mavi, la aplicación para academias, le enseñas cómo va en cada habilidad."
+ ],
+ "radar-G6": [
+  5,
+  0.95,
+  "Tú calificas técnica, constancia y creatividad, y sale su gráfica."
+ ],
+ "radar-G7": [
+  5,
+  0.95,
+  "Y así, el bien ya se puede enseñar."
+ ],
+ "ficha-G1": [
+  5,
+  0.95,
+  "Las notas de tus alumnos están en el carro."
+ ],
+ "ficha-G2": [
+  5,
+  0.95,
+  "Y el carro, en el taller."
+ ],
+ "ficha-G3": [
+  5,
+  0.92,
+  "Con Mavi, la aplicación para academias, tus notas quedan en la ficha de cada alumno."
+ ],
+ "ficha-G4": [
+  5,
+  0.95,
+  "Buena actitud, liderazgo, mejorar la postura, y cada una con su fecha."
+ ],
+ "ficha-G5": [
+  5,
+  0.95,
+  "El carro sigue en el taller. Tus notas, ya no."
+ ],
+ "torneo-G1": [
+  5,
+  0.88,
+  "¿Quiénes van al evento?"
+ ],
+ "torneo-G2": [
+  2,
+  0.89,
+  "Buenos días a todos."
+ ],
+ "torneo-G3": [
+  8,
+  0.89,
+  "¿Cuál evento?"
+ ],
+ "torneo-G4": [
+  5,
+  0.95,
+  "Tres días así. Y los que sí van, perdidos entre los saludos."
+ ],
+ "torneo-G5": [
+  5,
+  0.92,
+  "Con Mavi, la aplicación para academias, anotas en la lista a los que dicen que sí."
+ ],
+ "torneo-G6": [
+  5,
+  0.95,
+  "Los marcas, los guardas, y la lista ya está."
+ ],
+ "torneo-G7": [
+  5,
+  0.95,
+  "En el grupo, siguen dando los buenos días."
+ ],
+ "descuento-G1": [
+  2,
+  0.89,
+  "¿Y mi descuento de hermanos?"
+ ],
+ "descuento-G2": [
+  5,
+  0.88,
+  "¿Los dos vienen aquí?"
+ ],
+ "descuento-G3": [
+  2,
+  0.89,
+  "Los tres, profe."
+ ],
+ "descuento-G4": [
+  5,
+  0.88,
+  "Con Mavi, la aplicación para academias; eliges el descuento en el cargo de cada hijo."
+ ],
+ "descuento-G5": [
+  5,
+  0.95,
+  "Tú decides cuánto. Por hermanos, veinte por ciento. Por beca, cincuenta."
+ ],
+ "descuento-G6": [
+  5,
+  0.95,
+  "La resta la hace Mavi, y el adeudo baja solo."
+ ],
+ "descuento-G7": [
+  5,
+  0.95,
+  "Tú, nada más, apréndete los tres nombres."
+ ],
+ "numeros-G1": [
+  5,
+  0.95,
+  "Sumaste los recibos dos veces, y te salieron dos totales."
+ ],
+ "numeros-G2": [
+  5,
+  0.95,
+  "Veinte mil cuatrocientos, y veinte mil seiscientos."
+ ],
+ "numeros-G3": [
+  5,
+  0.95,
+  "Con Mavi, la aplicación para academias: ves cuánto has cobrado, ya sumado."
+ ],
+ "numeros-G4": [
+  5,
+  0.95,
+  "Son cuarenta pagos: veinte mil quinientos pesos."
+ ],
+ "numeros-G5": [
+  5,
+  0.95,
+  "No eras tú. Eran los recibos."
+ ],
+ "c1": [
+  1,
+  0.9,
+  "Mavi. Tu academia, en orden."
+ ]
+}
