@@ -17,6 +17,8 @@
     <a routerLink="usuarios" routerLinkActive="selected" class="mavi-tab" (click)="onTabClick('usuarios')">
         Usuarios
     </a>
+    }
+    @if (authService.isAdmin && isDemo) {
     <a routerLink="desarrollo" routerLinkActive="selected" class="mavi-tab" (click)="onTabClick('desarrollo')">
         Desarrollo
     </a>

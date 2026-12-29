@@ -3,5 +3,7 @@
 // responde esas rutas con datos falsos.
 export const environment = {
   production: true,
-  apiUrl: '/backend'
+  apiUrl: '/backend',
+  // Varias academias: se entra con una clave y se pueden registrar nuevas. En Node hay una sola.
+  academies: true
 };

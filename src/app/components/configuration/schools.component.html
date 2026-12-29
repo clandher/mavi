@@ -18,6 +18,9 @@
                             [control]="school.get('description')" name="description">
                             <input id="description{{i}}" class="form-control" formControlName="description">
                         </app-form-group>
+                        @if (academies) {
+                        <p class="text-secondary mb-0">Clave para entrar: <strong>{{ academy }}</strong></p>
+                        }
                     </div>
                 </div>
             </div>

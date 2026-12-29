@@ -14,6 +14,14 @@
         <h1 class="title">Inicia sesión</h1>
         <form [formGroup]="loginForm" class="form">
 
+            @if (academies) {
+            <app-form-group title="Clave de la academia" for="academy" [control]="loginForm.get('academy')">
+                <div class="input-container">
+                    <input id="academy" type="text" formControlName="academy" placeholder="mi-academia"
+                        autocomplete="organization" autocapitalize="none" spellcheck="false" class="form-control">
+                </div>
+            </app-form-group>
+            }
             <app-form-group title="Correo electrónico" for="email" [control]="loginForm.get('email')">
                 <div class="input-container">
                     <input id="email" type="email" formControlName="email" placeholder="tu@email.com"
@@ -50,5 +58,8 @@
             </div>
             }
         </form>
+        @if (academies) {
+        <p class="otra-opcion">¿Tu academia aún no usa Mavi? <a routerLink="/registro">Regístrala gratis</a></p>
+        }
     </div>
 </div>
