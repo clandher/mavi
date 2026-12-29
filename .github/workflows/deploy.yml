@@ -1,0 +1,52 @@
+name: Publicar en Cloudflare
+
+# Cada cambio que llega a `develop` se compila y se publica. La API (repo mavi-backend)
+# se publica primero.
+#
+# Secretos del repositorio (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
+on:
+  push:
+    branches: [develop]
+
+concurrency:
+  group: cloudflare-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Fijadas por commit: este trabajo tiene delante el token de Cloudflare.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+          cache: npm
+      # ng2-charts pide otra versión de Angular; así se instala también en Render.
+      - run: npm ci --legacy-peer-deps
+      - name: Publicar
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -o pipefail
+          npm run cf:deploy 2>&1 | tee deploy.log
+      # La primera visita también arma la demo.
+      - name: Comprobar que la web y la API responden
+        run: |
+          url="$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)"
+          for intento in $(seq 1 12); do
+            if curl -fsS "$url/backend/auth/ping" | grep -q pong; then
+              echo "### Publicado en $url" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "Intento $intento: $url todavía no responde."
+            sleep 10
+          done
+          echo "::error::Se publicó, pero $url no responde."
+          exit 1

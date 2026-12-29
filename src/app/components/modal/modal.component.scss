@@ -1,0 +1,27 @@
+.modal {
+    color: var(--tinta);
+
+    .modal-content {
+        background: var(--superficie);
+        border: 1px solid var(--linea);
+        border-radius: var(--radio-panel);
+        overflow: hidden;
+    }
+
+    .modal-title {
+        font-weight: 500;
+        letter-spacing: -.03em;
+    }
+
+    .modal-header,
+    .modal-footer {
+        padding: 16px 20px;
+        border-color: var(--linea);
+    }
+
+    .modal-body {
+        padding: 20px;
+        overflow-y: auto;
+        max-height: calc(80vh - 132px);
+    }
+}

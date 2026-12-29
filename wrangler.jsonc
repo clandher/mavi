@@ -1,0 +1,21 @@
+// La web de mavi en Cloudflare. Ver "Cloudflare" en README.md.
+// Referencia: https://developers.cloudflare.com/workers/wrangler/configuration/
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "mavi",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-09-20",
+  "workers_dev": true,
+  "preview_urls": false,
+
+  "assets": {
+    "directory": "dist/mavi/browser",
+    "binding": "ASSETS",
+    // Cualquier ruta de Angular devuelve index.html.
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/backend/*"]
+  },
+
+  // La API vive en el repo mavi-backend y se publica primero.
+  "services": [{ "binding": "API", "service": "mavi-api" }]
+}

@@ -1,0 +1,68 @@
+<form [formGroup]="technicalForm" class="mavi-panel solo-lectura">
+    <div class="row g-4">
+        <div class="col-12 col-md-6">
+            <app-form-group [title]="'Lado dominante'" [control]="technicalForm.get('foot')">
+                <select id="foot" class="form-control" formControlName="foot">
+                    <option value="">Selecciona el lado</option>
+                    <option value="Derecha">Derecho</option>
+                    <option value="Izquierda">Izquierdo</option>
+                    <option value="Ambas">Ambos</option>
+                </select>
+            </app-form-group>
+        </div>
+
+        <div class="col-12 col-md-6">
+            <app-form-group [title]="'Especialidad'" [control]="technicalForm.get('position')">
+                <input id="position" type="text" class="form-control" placeholder="Ej. piano, danza, natación"
+                    formControlName="position">
+            </app-form-group>
+        </div>
+    </div>
+
+    <br>
+    <div class="row g-4">
+        <div class="col-12 col-md-4">
+            <app-form-group [title]="'Altura (cm)'" [control]="technicalForm.get('height')">
+                <input id="height" type="number" class="form-control" placeholder="Ej. 175" formControlName="height">
+            </app-form-group>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <app-form-group [title]="'Peso (kg)'" [control]="technicalForm.get('weight')">
+                <input id="weight" type="number" class="form-control" placeholder="Ej. 70" formControlName="weight">
+            </app-form-group>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <app-form-group [title]="'Número'" [control]="technicalForm.get('number')">
+                <input id="number" type="number" class="form-control" placeholder="Ej. 10" formControlName="number">
+            </app-form-group>
+        </div>
+    </div>
+    <br>
+
+    <div class="row g-4">
+        <div class="col-12">
+            <app-form-group [title]="'Observaciones'" [control]="technicalForm.get('observations')">
+                <textarea id="observations" class="form-control" rows="3" placeholder="Lo que conviene recordar del alumno"
+                    formControlName="observations"></textarea>
+            </app-form-group>
+        </div>
+
+        <div class="col-12">
+            <app-form-group [title]="'Fortalezas'" [control]="technicalForm.get('strengths')">
+                <textarea id="strengths" class="form-control" rows="3" placeholder="En qué destaca"
+                    formControlName="strengths"></textarea>
+            </app-form-group>
+        </div>
+
+        <div class="col-12">
+            <app-form-group [title]="'Debilidades'" [control]="technicalForm.get('weaknesses')">
+                <textarea id="weaknesses" class="form-control" rows="3" placeholder="En qué puede mejorar"
+                    formControlName="weaknesses"></textarea>
+            </app-form-group>
+        </div>
+    </div>
+
+    <app-submit [form]="technicalForm" [submit]="onSubmit.bind(this)" [isModal]="false"></app-submit>
+</form>

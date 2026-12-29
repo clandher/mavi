@@ -1,0 +1,64 @@
+<div class="login-wrapper">
+    <div class="login-marca">
+        <svg class="trama" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <path d="M28 52h56v56h-56zM100 52h56v56h-56zM172 52h56v56h-56zM244 52h56v56h-56zM316 52h56v56h-56zM28 124h56v56h-56zM100 124h56v56h-56zM172 124h56v56h-56zM244 124h56v56h-56zM316 124h56v56h-56zM28 196h56v56h-56zM100 196h56v56h-56zM172 196h56v56h-56zM244 196h56v56h-56zM316 196h56v56h-56zM28 268h56v56h-56zM100 268h56v56h-56zM172 268h56v56h-56zM244 268h56v56h-56zM316 268h56v56h-56zM28 340h56v56h-56zM100 340h56v56h-56zM172 340h56v56h-56zM244 340h56v56h-56zM316 340h56v56h-56zM28 412h56v56h-56zM100 412h56v56h-56zM172 412h56v56h-56zM244 412h56v56h-56zM316 412h56v56h-56zM28 484h56v56h-56zM100 484h56v56h-56zM172 484h56v56h-56zM244 484h56v56h-56zM316 484h56v56h-56z" />
+            <path d="M100 52h56v56h-56zM244 124h56v56h-56zM28 196h56v56h-56zM316 196h56v56h-56zM172 268h56v56h-56zM100 340h56v56h-56zM244 412h56v56h-56zM28 484h56v56h-56zM172 484h56v56h-56z" fill="currentColor" fill-opacity=".45" />
+        </svg>
+        <p class="nombre">Mavi</p>
+        <p class="lema">Alumnos, mensualidades y recibos de tu academia.</p>
+    </div>
+    <div class="login-card">
+
+        <h1 class="title">Inicia sesión</h1>
+        <form [formGroup]="loginForm" class="form">
+
+            @if (academies) {
+            <app-form-group title="Clave de la academia" for="academy" [control]="loginForm.get('academy')">
+                <div class="input-container">
+                    <input id="academy" type="text" formControlName="academy" placeholder="mi-academia"
+                        autocomplete="organization" autocapitalize="none" spellcheck="false" class="form-control">
+                </div>
+            </app-form-group>
+            }
+            <app-form-group title="Correo electrónico" for="email" [control]="loginForm.get('email')">
+                <div class="input-container">
+                    <input id="email" type="email" formControlName="email" placeholder="tu@email.com"
+                        class="form-control">
+                </div>
+            </app-form-group>
+            <app-form-group title="Contraseña" for="password" [control]="loginForm.get('password')">
+                <div class="input-container">
+                    <input id="password" [type]="showPassword ? 'text' : 'password'" formControlName="password"
+                        placeholder="••••••••" class="form-control">
+                    <button type="button" class="toggle-password" [attr.aria-label]="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'" (click)="showPassword = !showPassword">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+            </app-form-group>
+
+            <div class="d-flex justify-content-center mt-2">
+                <btn-loading [action]="onSubmit.bind(this)" text="Iniciar sesión" class="w-full"></btn-loading>
+            </div>
+
+            @if (errorMessage) {
+            <div class="error-message" role="alert">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                {{ errorMessage }}
+            </div>
+            }
+        </form>
+        @if (academies) {
+        <p class="otra-opcion">¿Tu academia aún no usa Mavi? <a routerLink="/registro">Regístrala gratis</a></p>
+        }
+    </div>
+</div>

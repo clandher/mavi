@@ -1,0 +1,12 @@
+.hovered {
+    color: var(--texto-2);
+
+    &:hover {
+        color: var(--peligro);
+    }
+}
+
+.dropdown-menu-info {
+    padding: 8px;
+    font-size: 12px;
+}
