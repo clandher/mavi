@@ -36,6 +36,10 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
+## Demo pública
+
+`npm run build:demo` compila en `dist/demo` la app con una academia inventada (`src/demo`), de solo lectura, sin sesión y sin servidor. Se copia a la carpeta `demo/` de la landing.
+
 ## Running unit tests
 
 To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
