@@ -74,7 +74,12 @@ Para probar las dos juntas en local, con los repos en carpetas vecinas:
 ```bash
 npm run cf:build
 (cd ../mavi-backend && npm run cf:build)
+(cd ../mavi-backend && npx wrangler d1 migrations apply mavi-directorio --local --persist-to ../mavi/.wrangler/state)
 npx wrangler dev -c wrangler.jsonc -c ../mavi-backend/wrangler.jsonc
 ```
 
 `npm run build` sigue igual y apunta a Render.
+
+### Varias academias
+
+Se entra con la clave de la academia, el correo y la contraseña; la demo es la academia `mavi`. Una academia nueva se registra en `/registro`, y a su personal se le puede compartir `/login?academia=su-clave`. Solo aplica en Cloudflare (`academies` en `src/environments`): en Node la API atiende a una sola y no se pide la clave.

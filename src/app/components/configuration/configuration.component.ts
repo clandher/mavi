@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterModule, ActivatedRoute } from '@angular/router';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '@app/core/auth.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
     standalone: true,
@@ -23,6 +24,11 @@ export class ConfigurationComponent implements OnInit {
         private router: Router,
         private route: ActivatedRoute,
     ) { }
+
+    /** «Desarrollo» reinicia la demo; en la academia de un cliente la API lo rechaza. */
+    get isDemo(): boolean {
+        return !environment.academies || this.authService.academy === 'mavi';
+    }
 
     ngOnInit(): void {
 

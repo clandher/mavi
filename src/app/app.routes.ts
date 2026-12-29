@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { authGuard } from '@app/core/guards/auth.guard';
 import { staffGuard } from '@app/core/guards/staff.guard';
 import { guestGuard } from '@app/core/guards/guest.guard';
+import { environment } from 'src/environments/environment';
 
 export const routes: Routes = [
     {
@@ -9,6 +10,11 @@ export const routes: Routes = [
         loadComponent: () => import('./modules/login/login.component').then(m => m.LoginComponent),
         canActivate: [guestGuard]
     },
+    ...(environment.academies ? [{
+        path: 'registro',
+        loadComponent: () => import('./modules/register/register.component').then(m => m.RegisterComponent),
+        canActivate: [guestGuard]
+    }] : []),
     {
         path: 'app',
         loadComponent: () => import('./modules/home/home.component').then(m => m.HomeComponent),

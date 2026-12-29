@@ -1,8 +1,10 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, inject, OnDestroy } from '@angular/core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { ImageHttpClient } from '@app/core/image-http-client';
+import { AuthService } from '@app/core/auth.service';
 import { BaseHttp } from '@app/core/base-http';
+import { environment } from 'src/environments/environment';
 import { SchoolService } from '@app/core/school.service';
 import { NgIf, NgFor } from '@angular/common';
 import { FormsModule, FormBuilder, FormGroup, FormArray, ReactiveFormsModule, AbstractControl } from '@angular/forms';
@@ -22,6 +24,8 @@ import { PlanUsageComponent } from '../plan/plan-usage.component';
 export class SchoolsComponent implements OnDestroy {
 
 	form: FormGroup;
+	readonly academies = environment.academies;
+	readonly academy = inject(AuthService).academy;
 	private originalLogoUrl = '';
 	private destroy$ = new Subject<void>();
 

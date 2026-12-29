@@ -54,6 +54,24 @@
     }
 }
 
+.otra-opcion {
+    margin: 24px 0 0;
+    text-align: center;
+    color: var(--texto-2);
+
+    a {
+        color: var(--tinta);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+}
+
+.ayuda {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--texto-2);
+}
+
 .error-message {
     margin-top: 16px;
     padding: 12px;

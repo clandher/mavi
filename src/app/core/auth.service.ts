@@ -2,8 +2,17 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable, tap } from 'rxjs';
-import { BaseHttp } from './base-http';
+import { BaseHttp, buildUrl } from './base-http';
 import { User } from './dto';
+
+export interface NewAcademy {
+    academy: string;
+    name: string;
+    contact: string;
+    email: string;
+    phone: string;
+    password: string;
+}
 
 
 @Injectable({
@@ -11,6 +20,8 @@ import { User } from './dto';
 })
 export class AuthService {
     private _currentUser = signal<User | null>(null);
+    /** Ya hubo una sesión en esta página: quedan en memoria su escuela, su plan y su logo. */
+    private _hadSession = false;
 
     constructor(private http: HttpClient, private router: Router) {
         this._loadUserFromStorage();
@@ -37,6 +48,7 @@ export class AuthService {
     private _clearAuthData(): void {
         localStorage.removeItem('auth_token');
         localStorage.removeItem('user_data');
+        this._hadSession = true;
         this._currentUser.set(null);
     }
 
@@ -56,15 +68,33 @@ export class AuthService {
         return this.isAdmin || !roles || roles.includes('EMPLOYEE');
     }
 
-    login(credentials: { email: string; password: string }): Observable<any> {
-        const authLogin = new BaseHttp('auth/login', this.http);
-        return authLogin.post(credentials).pipe(
+    /** Clave de la última academia con la que se entró en este equipo. */
+    get academy(): string {
+        return localStorage.getItem('academy') ?? '';
+    }
+
+    login({ academy, ...credentials }: { academy: string; email: string; password: string }): Observable<any> {
+        // Si no hay varias academias, la clave va vacía y el servidor no la mira.
+        const headers = { 'X-Academy': academy };
+        return this.http.post(buildUrl('auth/login'), credentials, { headers }).pipe(
             tap((response: any) => {
+                if (academy !== this.academy) this._changeAcademy(academy);
                 localStorage.setItem('auth_token', response.token);
                 this.setUserData(response.user);
-                this.router.navigate(['/app']);
+                if (this._hadSession) window.location.assign('/app');
+                else this.router.navigate(['/app']);
             })
         );
+    }
+
+    register(academy: NewAcademy): Observable<any> {
+        return new BaseHttp('auth/register', this.http).post(academy);
+    }
+
+    /** Los filtros guardados llevan ids que en otra academia son de otra cosa. */
+    private _changeAcademy(academy: string): void {
+        Object.keys(localStorage).filter(key => key.startsWith('filter.')).forEach(key => localStorage.removeItem(key));
+        localStorage.setItem('academy', academy);
     }
 
     logout(): void {
